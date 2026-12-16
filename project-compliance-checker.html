@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Compliance Checker — System Architecture Case Study | Joel Pachuau</title>
-  <meta name="description" content="Technical deep-dive on Compliance Checker: Multi-Framework Audit Readiness Engine (SOC 2, ISO 27001, HIPAA, GDPR) with Client-Side SAST & Zero Cloud Egress.">
+  <title>ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima</title>
+  <meta name="description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: Polyglot SAST, 8-node Corrective Policy RAG (LanceDB/Supabase RRF k=60), and 10-node cyclic PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <link rel="canonical" href="https://joelaah.github.io/project-compliance-checker.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Joel Pachuau Portfolio">
+  <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-compliance-checker.html">
-  <meta property="og:title" content="Compliance Checker — System Architecture Case Study | Joel Pachuau">
-  <meta property="og:description" content="Technical deep-dive on Compliance Checker: Multi-Framework Audit Readiness Engine (SOC 2, ISO 27001, HIPAA, GDPR) with Client-Side SAST &amp; Zero Cloud Egress.">
+  <meta property="og:title" content="ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima">
+  <meta property="og:description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: Polyglot SAST, 8-node Corrective Policy RAG (LanceDB/Supabase RRF k=60), and 10-node cyclic PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Compliance Checker — System Architecture Case Study | Joel Pachuau">
-  <meta name="twitter:description" content="Technical deep-dive on Compliance Checker: Multi-Framework Audit Readiness Engine (SOC 2, ISO 27001, HIPAA, GDPR) with Client-Side SAST &amp; Zero Cloud Egress.">
+  <meta name="twitter:title" content="ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima">
+  <meta name="twitter:description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: Polyglot SAST, 8-node Corrective Policy RAG (LanceDB/Supabase RRF k=60), and 10-node cyclic PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -28,9 +28,9 @@
   <header class="nav-header">
     <nav class="nav scrolled" id="nav">
       <div class="nav-inner">
-        <a href="index.html" class="nav-logo" aria-label="Joel Pachuau Homepage">
-          <div class="logo-mark">JP</div>
-          <span class="logo-text">Joel Pachuau</span>
+        <a href="index.html" class="nav-logo" aria-label="Joel Lalruatkima Homepage">
+          <div class="logo-mark">JL</div>
+          <span class="logo-text">Joel Lalruatkima</span>
         </a>
 
         <!-- Desktop Navigation Links -->
@@ -59,7 +59,7 @@
       <div class="mobile-drawer-inner">
         <div class="mobile-drawer-header">
           <div class="nav-logo">
-            <div class="logo-mark">JP</div>
+            <div class="logo-mark">JL</div>
             <span class="logo-text">Navigation</span>
           </div>
           <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
@@ -67,9 +67,10 @@
         <ul class="mobile-links">
           <li><a href="index.html" class="mobile-link"><span class="link-icon">🏠</span> Home</a></li>
           <li><a href="projects.html" class="mobile-link"><span class="link-icon">⚡</span> All Projects &amp; Case Studies</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link highlight"><span class="link-icon">🛡️</span> Compliance Checker (Current)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link highlight"><span class="link-icon">🛡️</span> ComplianceShield &amp; PatchGate (Current)</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link"><span class="link-icon">⚡</span> PulseFit AI</a></li>
           <li><a href="project-job-search.html" class="mobile-link"><span class="link-icon">🎯</span> JOB SeArCh</a></li>
+          <li><a href="https://joelaah.github.io/grace-and-growth/" target="_blank" class="mobile-link"><span class="link-icon">📖</span> Grace &amp; Growth ↗</a></li>
           <li><a href="interactive_learning_hub.html" target="_blank" class="mobile-link highlight"><span class="link-icon">🕹️</span> Systems Lab (104 Q&amp;As) ↗</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight"><span class="link-icon">📄</span> Resume ↗</a></li>
         </ul>
@@ -92,18 +93,18 @@
 
       <header class="project-detail-header">
         <div class="proj-badge-wrap">
-          <span class="badge badge-security">🛡️ Enterprise Security</span>
+          <span class="badge badge-security">🛡️ SAST &amp; PatchGate</span>
           <span class="badge badge-green">Production Live</span>
-          <span class="badge badge-accent">Client-Side SAST</span>
-          <span class="badge badge-cyan">Zero Egress</span>
+          <span class="badge badge-accent">10-Node Cyclic LangGraph</span>
+          <span class="badge badge-cyan">12 MCP Tools · HMAC HITL</span>
         </div>
-        <h1 class="project-detail-title">Compliance Checker</h1>
+        <h1 class="project-detail-title">ComplianceShield &amp; PatchGate</h1>
         <p class="project-detail-tagline">
-          Multi-Framework Audit Readiness Engine (SOC 2 Type II, ISO/IEC 27001, HIPAA Security, GDPR Article 32) featuring In-Browser AST Static Analysis &amp; Secret Entropy Detection.
+          Polyglot Static Security &amp; Compliance Auditing paired with <strong>PatchGate</strong> — a bounded 10-node cyclic LangGraph remediation agent enforcing a Deterministic Wall, <code>--network=none</code> sandbox verification, 4-tier LLM fallback cascade, and cryptographic HMAC-SHA256 HITL pull-request interrupts.
         </p>
 
         <div class="project-detail-actions">
-          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">🚀 Launch Live Sandbox Demo ↗</a>
+          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">🚀 Launch Live React Showcase ↗</a>
           <a href="#interactive-sast-demo" class="btn btn-outline">⚡ 1-Click SAST Sandbox ↓</a>
           <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="btn btn-ghost">GitHub Repository ↗</a>
         </div>
@@ -111,30 +112,30 @@
 
       <!-- Featured Visual Preview -->
       <div class="project-hero-media spotlight-card">
-        <img src="assets/compliance_preview.svg" alt="Compliance Checker Dashboard and Architecture" class="detail-hero-img" />
+        <img src="assets/compliance_preview.svg" alt="ComplianceShield &amp; PatchGate Architecture" class="detail-hero-img" />
       </div>
 
       <!-- Core Specs Bento Strip -->
       <section class="project-specs-grid">
         <div class="spec-card spotlight-card">
-          <span class="spec-label">Security Architecture</span>
-          <span class="spec-val">100% Client-Side</span>
-          <span class="spec-desc">Zero codebase or secret transmission to external clouds</span>
+          <span class="spec-label">Stage 1 Scanner</span>
+          <span class="spec-val">14+ Langs · 23 Rules</span>
+          <span class="spec-desc">Deterministic regex &amp; AST scanner (<code>stage1_scanner.py</code>)</span>
         </div>
         <div class="spec-card spotlight-card">
-          <span class="spec-label">Compliance Frameworks</span>
-          <span class="spec-val">4 Standards</span>
-          <span class="spec-desc">SOC 2 Type II, ISO 27001, HIPAA, GDPR Art. 32</span>
+          <span class="spec-label">PatchGate Agent</span>
+          <span class="spec-val">10-Node Cyclic Graph</span>
+          <span class="spec-desc">SQLite checkpointer, cycle breakers &amp; 4-tier LLM cascade</span>
         </div>
         <div class="spec-card spotlight-card">
-          <span class="spec-label">Static Analysis</span>
-          <span class="spec-val">AST + Shannon</span>
-          <span class="spec-desc">Regex entropy heuristics &amp; tokenized syntax parsing</span>
+          <span class="spec-label">Safety &amp; Sandbox</span>
+          <span class="spec-val">Deterministic Wall</span>
+          <span class="spec-desc">Path-jail, blast-radius cap, <code>--network=none</code> pytest &amp; HMAC HITL</span>
         </div>
         <div class="spec-card spotlight-card">
-          <span class="spec-label">Audit Deliverable</span>
-          <span class="spec-val">Scorecards &amp; Plans</span>
-          <span class="spec-desc">Instant remediation blueprints &amp; auditor export</span>
+          <span class="spec-label">MCP &amp; Verification</span>
+          <span class="spec-val">12 MCP Tools</span>
+          <span class="spec-desc">118/118 offline pytest · 1/1 Flutter dashboard · web/ Vite build</span>
         </div>
       </section>
 
@@ -142,73 +143,74 @@
       <section class="project-content-body">
         
         <div class="content-block">
-          <h2>1. The Engineering Challenge: The Cloud Privacy Paradox</h2>
+          <h2>1. The Engineering Challenge: Bounded, Verifiable Automated Remediation</h2>
           <p>
-            Modern continuous compliance tools (Vanta, Drata, Snyk) frequently require granting broad read permissions across internal private Git repositories or shipping raw source code to external SaaS backend endpoints for vulnerability scanning. For enterprise security teams, defence contractors, and healthcare organisations handling protected health information (PHI), this creates an unacceptable <strong>cloud privacy paradox</strong>: shipping secrets to the cloud to check if secrets are in the cloud.
+            Static scanners flood teams with findings while unconstrained coding agents introduce regressions, silent test tampering, or credential leaks when left to edit repositories unchecked. Relying on unverified single-shot LLM diffs breaks determinism and creates unacceptable merge risk.
           </p>
           <p>
-            <strong>Compliance Checker</strong> was architected to resolve this paradox by moving the entire static application security testing (SAST) and audit policy evaluation engine directly into the client browser via Web Workers.
+            <strong>ComplianceShield &amp; PatchGate</strong> pairs deterministic detection (Stage 1 regex/AST rules across 14+ languages + 8-node Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a 10-node cyclic LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
           </p>
         </div>
 
         <div class="content-block">
-          <h2>2. Multi-Framework Mapping Matrix</h2>
+          <h2>2. Multi-Framework Policy Corpus &amp; 195-Nation Matrix</h2>
           <p>
-            The engine standardises compliance checks across four foundational regulatory standards into unified deterministic rules:
+            The engine evaluates repositories against 7 indexed Markdown policy packs and a 195-nation jurisdictional launch matrix (<code>195/195</code> countries / 203 targets verified by <code>verify_engine.js</code>):
           </p>
           <div class="frameworks-grid">
             <div class="framework-card spotlight-card">
               <div class="framework-header">
-                <h3>SOC 2 Type II</h3>
-                <span class="tag tag-green">Trust Services</span>
+                <h3>SOC 2 &amp; PCI-DSS</h3>
+                <span class="tag tag-green">Security &amp; Payments</span>
               </div>
-              <p>Evaluates Common Criteria (CC6.1 Logical Access, CC6.6 Boundary Defense, CC6.8 Threat Detection, CC7.1 Vulnerability Management) against application configuration files and infrastructure code.</p>
-            </div>
-            <div class="framework-card spotlight-card">
-              <div class="framework-header">
-                <h3>ISO/IEC 27001:2022</h3>
-                <span class="tag tag-green">Information Security</span>
-              </div>
-              <p>Enforces Annex A controls (A.8.24 Use of Cryptography, A.8.28 Secure Coding, A.8.9 Configuration Management) with deterministic checks for hardcoded credentials and cipher choices.</p>
+              <p>Checks access control, transport security, hardcoded credentials, and payment-handling safeguards across application and infrastructure files.</p>
             </div>
             <div class="framework-card spotlight-card">
               <div class="framework-header">
                 <h3>HIPAA Security Rule</h3>
                 <span class="tag tag-green">45 CFR Part 164</span>
               </div>
-              <p>Validates technical safeguards (§ 164.312(a)(1) Access Control, § 164.312(c)(1) Integrity, and § 164.312(e)(1) Transmission Security) ensuring end-to-end payload encryption and session timeouts.</p>
+              <p>Validates technical safeguards for PHI access control, audit integrity, and encrypted transmission requirements.</p>
             </div>
             <div class="framework-card spotlight-card">
               <div class="framework-header">
-                <h3>GDPR Article 32</h3>
-                <span class="tag tag-green">Data Protection</span>
+                <h3>GDPR, CCPA &amp; DPDP</h3>
+                <span class="tag tag-green">Regional Privacy</span>
               </div>
-              <p>Audits pseudonymisation, data minimisation, and AES-256 client-side at-rest storage invariants before database synchronization.</p>
+              <p>Flags privacy compliance risks including runtime Google Fonts IP transmission, consent gaps, and cross-border data-handling rules.</p>
+            </div>
+            <div class="framework-card spotlight-card">
+              <div class="framework-header">
+                <h3>COPPA &amp; 195-Nation Matrix</h3>
+                <span class="tag tag-green">Jurisdictional Gate</span>
+              </div>
+              <p>Evaluates minor age-gate / DOB verification requirements and maps launch readiness across 195 countries.</p>
             </div>
           </div>
         </div>
 
         <div class="content-block">
-          <h2>3. In-Browser AST &amp; Shannon Entropy Secret Detection</h2>
+          <h2>3. PatchGate Cyclic Remediation, Deterministic Wall &amp; 12 MCP Tools</h2>
           <p>
-            Detecting credentials without false positives requires more than naive regex patterns. Compliance Checker implements a two-stage analysis pipeline:
+            Every generated remediation hunk traverses hard deterministic enforcement layers before entering an isolated test sandbox or reaching Human-in-the-Loop approval:
           </p>
           <ol class="deep-list">
             <li>
-              <strong>Abstract Syntax Tree (AST) Tokenization:</strong> Code is tokenised into AST nodes inside an isolated Web Worker, distinguishing string literals from comments, identifiers, and variable assignments.
+              <strong>Stage 1 Polyglot Scanner &amp; 8-Node Corrective RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> executes 23 deterministic regex &amp; AST security rules across 14+ languages, paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
             </li>
             <li>
-              <strong>Shannon Entropy Calculation:</strong> String literals exceeding 20 characters are evaluated for information entropy:
-              <div style="margin: 12px 0; padding: 12px 16px; background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); border-radius: 8px; font-family: var(--mono); font-size: 0.95rem; color: var(--accent); text-align: center;" role="math" aria-label="H(X) equals negative sum from i equals 1 to n of P(x_i) log base 2 of P(x_i)"><i>H</i>(<i>X</i>) = &minus;&sum;<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>P</i>(<i>x<sub>i</sub></i>) log<sub>2</sub> <i>P</i>(<i>x<sub>i</sub></i>)</div>
-              Strings with Shannon entropy &gt; 3.4 coupled with token signatures matching AWS keys (`AKIA...`), GitHub PATs (`ghp_...`), JWTs, or private RSA headers are flagged instantly with zero network transmission.
+              <strong>10-Node Cyclic PatchGate &amp; Deterministic Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
+            </li>
+            <li>
+              <strong><code>--network=none</code> Sandbox, 4-Tier Cascade &amp; HMAC HITL Gate:</strong> Executes <code>pytest</code> inside an unprivileged container (<code>--network=none</code>, <code>--cap-drop=ALL</code>) or scrubbed subprocess checking 0 pass-to-pass regressions, halts at <code>interrupt()</code> (<code>status="awaiting_hitl"</code>), and requires a server-minted HMAC-SHA256 <code>approval_token</code> across <strong>12 total MCP tools</strong> (6 ComplianceShield + 6 Pydantic-typed PatchGate tools).
             </li>
           </ol>
         </div>
 
         <!-- Interactive Live SAST & Secret Sandbox -->
         <div class="content-block" id="interactive-sast-demo">
-          <h2>3.1 Live Interactive SAST &amp; Secret Sandbox (1-Click Simulator)</h2>
-          <p>Test the client-side AST tokenization and Shannon entropy heuristics across real vulnerability presets:</p>
+          <h2>3.1 Interactive Compliance UI Simulator (Illustrative Demo)</h2>
+          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend engine runs 14-language / 23-rule regex Stage 1 + 8-node LangGraph):</p>
 
           <div class="inline-sandbox-widget spotlight-card">
             <div class="inline-sandbox-header">
@@ -234,24 +236,26 @@
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="sast-status-badge">🚨 VULNERABILITY DETECTED</span>
-                    <span style="font-size: 0.78rem; font-family: var(--mono); color: var(--green-bright);" id="sast-latency">AST Parse: 4.2ms</span>
+                    <span style="font-size: 0.78rem; font-family: var(--mono); color: var(--green-bright);" id="sast-latency">Illustrative UI Sim</span>
                   </div>
                   <div id="sast-details" style="font-size: 0.84rem; line-height: 1.5; color: var(--text-2);"></div>
                 </div>
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                  <span style="font-size: 0.78rem; color: var(--text-3);">Zero cloud data egress</span>
+                  <span style="font-size: 0.78rem; color: var(--text-3);">Illustrative UI simulation</span>
                   <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">🚀 Launch Full ComplianceShield Engine ↗</a>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="content-block">
           <h2>4. Key Production Features</h2>
           <ul class="features-checklist">
-            <li>✔ <strong>Interactive Scoring Gauge:</strong> Real-time 0–100 audit readiness score updated dynamically as policies are verified.</li>
-            <li>✔ <strong>Prioritized Remediation Blueprints:</strong> Step-by-step code patches and config snippets to resolve compliance gaps before external audits.</li>
-            <li>✔ <strong>Auditor-Ready PDF &amp; JSON Export:</strong> Timestamped reports formatted for direct submission to external SOC 2 and ISO compliance auditors.</li>
-            <li>✔ <strong>Zero Network Egress Guarantee:</strong> Built with zero tracking scripts, telemetry beacons, or external API endpoints.</li>
+            <li>✔ <strong>195-Nation Launch Matrix &amp; React Showcase:</strong> Evaluates jurisdictional compliance readiness across <code>195/195</code> countries and 203 targets (verified via <code>verify_engine.js</code>) alongside a live React/Vite showcase (<code>web/</code>) and Flutter WASM dashboard (<code>dashboard/</code>).</li>
+            <li>✔ <strong>4-Tier LLM Cascade &amp; FastAPI HITL Server:</strong> Routes remediation across Groq/Gemini fast JSON synthesis, reasoning escalation, schema-drift tolerant templates, and fail-closed escalation with pause/resume REST endpoints.</li>
+            <li>✔ <strong>12 Typed MCP Tools:</strong> Exposes ComplianceShield auditing tools plus 6 Pydantic v2 PatchGate tools (<code>ast_slice_context</code>, <code>policy_rag_search</code>, <code>sast_scan_diff</code>, <code>sandbox_run_pytest</code>, <code>git_apply_and_diff</code>, <code>github_create_pr</code>).</li>
+            <li>✔ <strong>Verified Test &amp; Eval Suite:</strong> Passes <strong>118/118</strong> offline Python pytest tests (including the Deterministic Wall, 10-node trajectory evals, and 20-case golden benchmark harness), <strong>1/1</strong> Flutter dashboard test, and the React Vite production build.</li>
           </ul>
         </div>
 
@@ -259,10 +263,10 @@
           <div class="next-banner-inner">
             <div>
               <h3>Explore Live Production App</h3>
-              <p>Test your configurations or repositories against SOC 2, ISO 27001, HIPAA, and GDPR.</p>
+              <p>Inspect PatchGate remediation runs, SAST scanning, and 195-nation compliance readiness live.</p>
             </div>
             <div class="next-banner-actions">
-              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch Compliance Checker ↗</a>
+              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch ComplianceShield &amp; PatchGate ↗</a>
               <a href="project-pulsefit.html" class="btn btn-outline">Next: PulseFit AI Deep-Dive →</a>
             </div>
           </div>
@@ -278,13 +282,14 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
-        <a href="project-compliance-checker.html">Compliance Checker</a>
+        <a href="project-compliance-checker.html">ComplianceShield &amp; PatchGate</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="project-job-search.html">JOB SeArCh</a>
+        <a href="https://joelaah.github.io/grace-and-growth/" target="_blank">Grace &amp; Growth</a>
         <a href="interactive_learning_hub.html" target="_blank">Systems Lab</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>
-      <p class="footer-copy">&copy; 2026 Joel Pachuau · Full-Stack &amp; AI Systems Engineer</p>
+      <p class="footer-copy">&copy; 2026 Joel Lalruatkima · Full-Stack &amp; AI Systems Engineer</p>
     </div>
   </footer>
 
@@ -296,7 +301,7 @@
           <div class="modal-icon">✉</div>
           <div>
             <h3 class="modal-title">Initiate Contact</h3>
-            <p class="modal-sub">Direct channels to Joel Pachuau</p>
+            <p class="modal-sub">Direct channels to Joel Lalruatkima</p>
           </div>
         </div>
         <button class="modal-close-btn" id="modal-close" aria-label="Close modal">&times;</button>
@@ -340,7 +345,7 @@
       </div>
       <div class="terminal-body" id="term-body">
         <div class="term-line welcome">
-          <span class="term-cyan">Joel Pachuau — Systems CLI [v2.5.0]</span><br>
+          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
           <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
         </div>
       </div>

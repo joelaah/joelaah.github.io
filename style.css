@@ -2320,7 +2320,7 @@ img, video {
 /* Home Page Teaser Grid */
 .projects-teaser-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   margin-bottom: 36px;
 }

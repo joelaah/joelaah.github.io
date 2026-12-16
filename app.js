@@ -1,5 +1,5 @@
 // ============================================================
-// Joel Pachuau — Systems Portfolio Interactive Engine
+// Joel Lalruatkima — Systems Portfolio Interactive Engine
 // ============================================================
 
 function initApp() {
@@ -632,19 +632,19 @@ function initVectorSimulator() {
       tag: '768-D Vector (Qdrant + FastEmbed)',
       profile: `Candidate Profile:\n- Skills: Vector Search (HNSW, Cosine), Grounded RAG, FastAPI, Python 3.12, Qdrant Cloud\n- Latent Vector (768-d): [-0.042, 0.189, 0.084, ..., -0.112]\n- Target Level: Staff / Lead AI Systems Engineer`,
       latency: 'Recall: 14.8ms · Cosine Sim: 0.942',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Staff AI Infrastructure Engineer (Vector Systems)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Enterprise AI Search Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq LPU / LLM Pitch: "Joel engineered two-stage decoupled RAG pipelines achieving &lt;15ms HNSW vector recall with 0% arithmetic hallucinations."</div>`
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Staff AI Infrastructure Engineer (Vector Systems)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Enterprise AI Search Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Engineered two-stage RAG decoupling deterministic Python sports math from Qdrant Cosine HNSW (Top-25) and Cohere rerank-v3.5 (Top-3) retrieval."</div>`
     },
     backend: {
       tag: '768-D Vector (Supabase pgvector)',
       profile: `Candidate Profile:\n- Skills: Distributed Microservices, FastAPI, Pydantic v2 Rust Core, PostgreSQL MVCC, Docker\n- Latent Vector (768-d): [0.128, -0.056, 0.211, ..., 0.049]\n- Target Level: Senior Backend Systems Engineer`,
-      latency: 'Recall: 12.1ms · Cosine Sim: 0.918',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Senior Systems Engineer (High-Throughput ASGI)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Cloud Payments Infrastructure</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq LPU / LLM Pitch: "Demonstrated expertise building deterministic asynchronous microservices with sub-800ms round trips and zero egress local storage."</div>`
+      latency: 'Recall: 12.1ms (UI Sim) · Cosine Sim: 0.918',
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Senior Systems Engineer (High-Throughput ASGI)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Cloud Payments Infrastructure</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Built FastAPI microservices with Pydantic v2 schema validation, SSRF validation, idempotent split payments, and RLS-enforced Postgres."</div>`
     },
     security: {
-      tag: '768-D Vector (AST + DevSecOps)',
-      profile: `Candidate Profile:\n- Skills: Client-Side SAST, SOC 2 Type II, ISO 27001, HIPAA Security, Shannon Entropy, Zero-Knowledge\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Lead DevSecOps & Compliance Architect`,
-      latency: 'Recall: 16.4ms · Cosine Sim: 0.956',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Lead Application Security Architect</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> HealthTech / FinTech Audit SaaS</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq LPU / LLM Pitch: "Architect of Compliance Checker: In-browser AST scanner and 195-nation audit matrix eliminating the cloud privacy paradox."</div>`
+      tag: '768-D Vector (SAST + LangGraph + PatchGate)',
+      profile: `Candidate Profile:\n- Skills: Polyglot SAST (14 Langs / 23 Rules), LangGraph, PatchGate Deterministic Wall, MCP Tools, SOC 2 / HIPAA / GDPR\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Lead DevSecOps & AI Systems Architect`,
+      latency: 'Recall: 16.4ms (UI Sim) · Cosine Sim: 0.956',
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Lead Application Security & AI Systems Architect</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> HealthTech / FinTech Audit SaaS</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Architect of ComplianceShield & PatchGate: 14-language SAST, 8-node Corrective RAG, 12 MCP tools, and sandbox-verified HITL remediation."</div>`
     }
   };
 
@@ -763,8 +763,8 @@ function initTerminal() {
   const commands = {
     help: () => `
 <div class="term-line"><span class="term-cyan">Available System Commands:</span></div>
-<div class="term-line">  <span class="term-accent">projects</span>    — List production systems (Compliance Checker, PulseFit AI, JOB SeArCh)</div>
-<div class="term-line">  <span class="term-accent">compliance</span>  — Inspect Compliance Checker multi-framework audit engine & SAST</div>
+<div class="term-line">  <span class="term-accent">projects</span>    — List production systems (ComplianceShield & PatchGate, PulseFit AI, JOB SeArCh, Grace & Growth)</div>
+<div class="term-line">  <span class="term-accent">compliance</span>  — Inspect ComplianceShield & PatchGate SAST + LangGraph remediation</div>
 <div class="term-line">  <span class="term-accent">arcade</span>      — Launch Systems Lab & Interview Hub (104 Q&As, 7 Simulators)</div>
 <div class="term-line">  <span class="term-accent">skills</span>      — Inspect full engineering stack & vector DB experience</div>
 <div class="term-line">  <span class="term-accent">curl</span>        — Benchmark API latency (<span class="term-green">curl /api/match</span>)</div>
@@ -775,30 +775,34 @@ function initTerminal() {
 <div class="term-line">  <span class="term-accent">exit</span>        — Close this terminal window</div>`,
 
     compliance: () => `
-<div class="term-line"><span class="term-cyan">🛡️ Compliance Checker — Multi-Framework Audit Readiness Engine</span></div>
-<div class="term-line">   • <span class="term-accent">Standards:</span> SOC 2 Type II, ISO/IEC 27001:2022, HIPAA Security Rule, GDPR Article 32</div>
-<div class="term-line">   • <span class="term-accent">Client-Side SAST:</span> In-browser AST parser & Shannon entropy heuristics</div>
-<div class="term-line">   • <span class="term-green">Privacy Guarantee:</span> 100% Local execution in Web Workers with ZERO cloud egress</div>
-<div class="term-line">   • <span class="term-accent">Live Production App:</span> <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="term-accent">https://joelaah.github.io/compliance-checker/</a></div>
+<div class="term-line"><span class="term-cyan">🛡️ ComplianceShield &amp; PatchGate — SAST &amp; Bounded LangGraph Remediation</span></div>
+<div class="term-line">   • <span class="term-accent">Standards:</span> SOC 2, HIPAA, GDPR, COPPA, DPDP, PCI-DSS, CCPA + 195-nation matrix</div>
+<div class="term-line">   • <span class="term-accent">Auditing + Remediation:</span> 14-lang/23-rule regex Stage 1, 8-node Corrective RAG, 10-node PatchGate</div>
+<div class="term-line">   • <span class="term-green">Safety Gates:</span> Deterministic Wall (path-jail/LOC/AST/SAST), --network=none sandbox, HMAC HITL, 12 MCP tools</div>
+<div class="term-line">   • <span class="term-accent">Live Showcase App:</span> <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="term-accent">https://joelaah.github.io/compliance-checker/</a></div>
 <div class="term-line">   • <span class="term-cyan">GitHub Repository:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
 
     projects: () => `
-<div class="term-line"><span class="term-cyan">1. Compliance Checker</span> (Enterprise Audit Readiness & Client-Side SAST)</div>
-<div class="term-line">   • Frameworks: SOC 2, ISO 27001, HIPAA, GDPR Art. 32 | Zero Cloud Egress</div>
+<div class="term-line"><span class="term-cyan">1. ComplianceShield &amp; PatchGate</span> (Polyglot SAST &amp; Bounded Remediation)</div>
+<div class="term-line">   • 14-lang Stage 1 regex + 8-node Corrective RAG + 10-node PatchGate + 12 MCP tools</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="term-accent">https://joelaah.github.io/compliance-checker/</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">2. PulseFit AI</span> (Production Two-Stage RAG)</div>
-<div class="term-line">   • Stack: Flutter Web, FastAPI, Qdrant Cloud HNSW, Cohere v3.5, Gemini Flash</div>
-<div class="term-line">   • Metrics: &lt;15ms vector recall, 0% arithmetic hallucination, 85% token reduction</div>
+<div class="term-line"><span class="term-cyan">2. PulseFit AI</span> (Two-Stage Grounded RAG &amp; Fitness Marketplace)</div>
+<div class="term-line">   • Stack: Flutter Web, FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), Gemini 2.5 Flash</div>
+<div class="term-line">   • Guardrails: Pre-prompt Python sports math (fitness_math.py) · 677/677 Dart + 108/108 RAG tests</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>
 <br>
 <div class="term-line"><span class="term-cyan">3. JOB SeArCh</span> (Autonomous Semantic Career Engine)</div>
-<div class="term-line">   • Stack: Flutter Web, FastAPI, Supabase pgvector (768d), Groq LPU / LLM, Zero-Knowledge Vault</div>
-<div class="term-line">   • Video Reel: 1080p full demo with neural AI voiceover in assets/demo_reel.mp4</div>
+<div class="term-line">   • Stack: Flutter Web, FastAPI, Supabase pgvector (768d), Groq/Gemini, RAM-only LocalCredential vault</div>
+<div class="term-line">   • Tests: 36/36 Flutter tests + 28/28 Backend API tests</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/Job-Searcher/" target="_blank" class="term-cyan">https://joelaah.github.io/Job-Searcher/</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">4. Vector Search & FastAPI Lab</span> (Interactive Architecture Simulator)</div>
-<div class="term-line">   • Content: Multi-Layer Qdrant HNSW Graph, FastAPI Route &amp; Pydantic Validator, 768-D Vector Geometry, Two-Stage RAG</div>
+<div class="term-line"><span class="term-cyan">4. Grace &amp; Growth</span> (Contemplative Scripture Engine)</div>
+<div class="term-line">   • Stack: Flutter Web/Mobile, offline-first helloao.org caching, optional Supabase sync, 342/342 Flutter tests</div>
+<div class="term-line">   • Live: <a href="https://joelaah.github.io/grace-and-growth/" target="_blank" class="term-accent">https://joelaah.github.io/grace-and-growth/</a></div>
+<br>
+<div class="term-line"><span class="term-cyan">5. Vector Search &amp; FastAPI Lab</span> (Illustrative Architecture Simulator)</div>
+<div class="term-line">   • Content: Multi-Layer HNSW Graph, FastAPI Pydantic Validator, 768-D Vector Geometry, Two-Stage RAG</div>
 <div class="term-line">   • Live: <a href="interactive_learning_hub.html" class="term-accent">Open Systems Lab ↗</a></div>`,
 
     arcade: () => `
@@ -819,13 +823,13 @@ function initTerminal() {
 <div class="term-line"><span class="term-cyan">Security:</span> Zero-Knowledge client-side RAM vaulting, Anti-SSRF crawler defense</div>`,
 
     metrics: () => `
-<div class="term-line"><span class="term-green">✔ Vector Recall:</span> &lt;15ms across 768-dim dense embedding indexes</div>
-<div class="term-line"><span class="term-green">✔ Math Accuracy:</span> 0% LLM arithmetic hallucination (Python volume ground truth)</div>
-<div class="term-line"><span class="term-green">✔ Token Optimization:</span> -85% context bloat reduction via cross-encoder filtering</div>
-<div class="term-line"><span class="term-green">✔ Client Response:</span> 0ms perceived logging latency with offline-first persistence</div>`,
+<div class="term-line"><span class="term-green">✔ Vector Pipelines:</span> 768-D Qdrant Cosine HNSW (Top-25 → 3 Cohere) &amp; Supabase pgvector</div>
+<div class="term-line"><span class="term-green">✔ Math Grounding:</span> Pre-prompt deterministic Python analytics (fitness_math.py)</div>
+<div class="term-line"><span class="term-green">✔ Remediation Safety:</span> Deterministic Wall + --network=none sandbox + HMAC HITL gate</div>
+<div class="term-line"><span class="term-green">✔ Verified Suites:</span> 118/118 ComplianceShield · 677/677 + 108/108 PulseFit · 342/342 Grace &amp; Growth · 36/36 + 28/28 JOB SeArCh</div>`,
 
     whoami: () => `
-<div class="term-line"><span class="term-accent">Joel Pachuau</span> — Full-Stack & AI Systems Engineer based in India (GMT+5:30).</div>
+<div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Full-Stack &amp; AI Systems Engineer based in India (GMT+5:30).</div>
 <div class="term-line">Specialized in coupling high-dimensional vector search with deterministic microservices so AI applications behave predictably in production.</div>`,
 
     contact: () => `
