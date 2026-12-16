@@ -6,3 +6,8 @@ personal_learning_*.html
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# Local editor & agent tooling
+.agents/
+.claude/
+.cursor/
