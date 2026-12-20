@@ -1,15 +1,6 @@
-# Personal learning files (kept local, never pushed to public portfolio)
-personal_learning_*.html
 *.local.*
 .env
 *.log
 __pycache__/
 .DS_Store
 Thumbs.db
-
-# Local workspace files
-.agents/
-.claude/
-.cursor/
-# Unused local assets
-portfolio_screenshot.png
