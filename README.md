@@ -32,7 +32,7 @@
 ### 2. ⚡ PulseFit AI — Two-Stage RAG Fitness Copilot
 - **Deterministic Math Engine**: Decouples tonnage, sets/reps, 6 muscle groups, Shannon volume balance, BMR/TDEE, and 1RM calculations into pure Python (`fitness_math.py`) before constructing `gemini-2.5-flash` (`temperature=0.2`) prompts.
 - **Two-Stage Vector Retrieval**: Qdrant Cloud Cosine HNSW indexing across 768-dimensional `gemini-embedding-2` vectors (`RETRIEVAL_TOP_K=25`) combined with **Cohere `rerank-v3.5`** (`RERANK_TOP_N=3`).
-- **Local-First Resilience**: Flutter client (`Provider` + `flutter_bloc`) with `SharedPreferences` (`localStorage` on web) persistence and Supabase PostgreSQL sync (`11` tables, `39` RLS policies; **677/677** Dart tests across 59 files, **108/108** RAG unit tests, **200/200** Python CI tests).
+- **Local-First Resilience**: Flutter client (`Provider` + `flutter_bloc`) with `SharedPreferences` (`localStorage` on web) persistence and Supabase PostgreSQL sync (`11` tables, `39` RLS policies; **677/677** Dart tests across 59 files, **108/108** RAG unit tests, **199 passed (1 skipped)** Python CI tests).
 
 ### 3. 🎯 JOB SeArCh — Autonomous Career Matching Engine
 - **Shared Latent Space**: Projects candidate profiles and live job descriptions into a 768-dimensional latent vector space using Supabase `pgvector` HNSW cosine indexing (`match_jobs_for_user` RPC).

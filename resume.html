@@ -213,7 +213,9 @@
     ul.project-bullets li:last-child { margin-bottom: 0; }
 
     code {
-      font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "calt" 0;
       font-size: 7.5pt;
       background: #f1f5f9;
       padding: 0 2.5px;
@@ -296,9 +298,9 @@
     <section>
       <h2>Open-Source Contributions (Open Pull Requests)</h2>
       <ul class="project-bullets">
-        <li><strong><a href="https://github.com/pola-rs/polars/pull/31729" target="_blank">pola-rs/polars#31729</a></strong> <em>(Rust)</em> — Fixed divide-by-zero panic in <code>DatetimeChunked::round</code> fast path.</li>
+        <li><strong><a href="https://github.com/pola-rs/polars/pull/31729" target="_blank">pola-rs/polars#31729</a></strong> <em>(Rust, Draft)</em> — Fixed divide-by-zero panic in <code>DatetimeChunked::round</code> fast path.</li>
         <li><strong><a href="https://github.com/payloadcms/payload/pull/20679" target="_blank">payloadcms/payload#20679</a> &amp; <a href="https://github.com/payloadcms/payload/pull/20680" target="_blank">#20680</a></strong> <em>(TypeScript / UI)</em> — Wrapped document controls on narrow viewports across <code>main</code> and <code>3.x</code>.</li>
-        <li><strong><a href="https://github.com/clap-rs/clap/pull/6599" target="_blank">clap-rs/clap#6599</a></strong> <em>(Rust)</em> — Preserved compiler diagnostic spans with <code>quote_spanned!</code> in derive macros.</li>
+        <li><strong><a href="https://github.com/clap-rs/clap/pull/6599" target="_blank">clap-rs/clap#6599</a></strong> <em>(Rust, Draft)</em> — Preserved compiler diagnostic spans with <code>quote_spanned!</code> in derive macros.</li>
         <li><strong><a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript / Vitest)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser with Vitest regression tests.</li>
         <li><strong><a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart / Flutter)</em> — Allowed background update checks on working VPN-only networks.</li>
       </ul>
