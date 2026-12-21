@@ -320,8 +320,8 @@
         </div>
         <ul class="project-bullets">
           <li>Engineered a zero-LLM-judge, SWE-bench-style harness decoupling async multi-provider inference (Gemini, Groq, OpenRouter) from isolated <code>git worktree</code> and <code>--network=none</code> Docker execution with SHA-256 idempotency and RPM/TPM pacing (<strong>53/53 pytest passing</strong>).</li>
-          <li>Built a diff-aware Python <code>ast</code> anti-cheat guard and 9-bucket failure taxonomy; across 200 live attempts, isolated a unified-diff hunk-arithmetic bottleneck where offline <code>--recount</code> repair lifted <code>qwen/qwen3.8-27b</code> from 0% to 60% (15/25) and <code>gemini-3.5-flash-lite</code> <code>pass@3</code> from 8% to 72%.</li>
-          <li>Implemented pure-Python unbiased <code>pass@k</code>, seeded bootstrap 95% CIs, and exact two-sided McNemar's tests showing 4.0&times; retry compute yielded no statistically significant lift (40% &rarr; 48% under <code>--recount</code>, <em>p</em> = 0.79) without patch-format reform.</li>
+          <li>Built a diff-aware Python <code>ast</code> anti-cheat guard and 9-bucket failure taxonomy; across 275 live attempts, isolated a unified-diff formatting bottleneck where <code>exec_feedback</code> (4.0&times; tokens) failed to lift strict <code>pass@1</code> (0% &rarr; 4%, <em>p</em> = 1.00).</li>
+          <li>Shipped a deterministic <code>search_replace</code> diff synthesizer with unbiased <code>pass@k</code>, bootstrap 95% CIs, and exact McNemar's tests—lifting strict <code>pass@1</code> from <strong>0/75 to 62/75 (82.7%)</strong> with 0 regressions (<em>p</em> &le; 0.000004 each; +2.0% tokens; <code>gpt-oss-120b</code> 0% &rarr; 88% using fewer tokens).</li>
         </ul>
       </div>
 
