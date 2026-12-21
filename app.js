@@ -618,7 +618,7 @@ function initSastSimulator() {
   renderSast('secrets');
 }
 
-// Interactive 768-D Vector Matching Simulator for JOB SeArCh Case Study
+// Interactive 768-D Vector Matching Simulator (UI Demo)
 function initVectorSimulator() {
   const tabs = document.querySelectorAll('#vector-sim-tabs .sandbox-pill-btn');
   const codeEl = document.getElementById('vector-profile-display');
@@ -763,79 +763,60 @@ function initTerminal() {
   const commands = {
     help: () => `
 <div class="term-line"><span class="term-cyan">Available System Commands:</span></div>
-<div class="term-line">  <span class="term-accent">projects</span>    — List production systems (ComplianceShield & PatchGate, PulseFit AI, JOB SeArCh, Grace & Growth)</div>
-<div class="term-line">  <span class="term-accent">compliance</span>  — Inspect ComplianceShield & PatchGate SAST + LangGraph remediation</div>
-<div class="term-line">  <span class="term-accent">arcade</span>      — Launch Systems Lab & Interview Hub (104 Q&As, 7 Simulators)</div>
-<div class="term-line">  <span class="term-accent">skills</span>      — Inspect full engineering stack & vector DB experience</div>
-<div class="term-line">  <span class="term-accent">curl</span>        — Benchmark API latency (<span class="term-green">curl /api/match</span>)</div>
-<div class="term-line">  <span class="term-accent">metrics</span>     — View production performance telemetry</div>
-<div class="term-line">  <span class="term-accent">contact</span>     — Direct email, GitHub, and booking channels</div>
-<div class="term-line">  <span class="term-accent">whoami</span>      — View candidate biography and engineering ethos</div>
+<div class="term-line">  <span class="term-accent">projects</span>    — List flagship projects (PatchBench, compliance-checker, PulseFit AI)</div>
+<div class="term-line">  <span class="term-accent">compliance</span>  — Inspect compliance-checker AST scanner &amp; PatchGate remediation</div>
+<div class="term-line">  <span class="term-accent">skills</span>      — Inspect engineering stack</div>
+<div class="term-line">  <span class="term-accent">metrics</span>     — View verified test &amp; benchmark counts</div>
+<div class="term-line">  <span class="term-accent">contact</span>     — Direct email and GitHub links</div>
+<div class="term-line">  <span class="term-accent">whoami</span>      — View summary</div>
 <div class="term-line">  <span class="term-accent">clear</span>       — Wipe the terminal screen buffer</div>
 <div class="term-line">  <span class="term-accent">exit</span>        — Close this terminal window</div>`,
 
     compliance: () => `
-<div class="term-line"><span class="term-cyan">🛡️ ComplianceShield &amp; PatchGate — SAST &amp; Bounded LangGraph Remediation</span></div>
-<div class="term-line">   • <span class="term-accent">Standards:</span> SOC 2, HIPAA, GDPR, COPPA, DPDP, PCI-DSS, CCPA + 195-nation matrix</div>
-<div class="term-line">   • <span class="term-accent">Auditing + Remediation:</span> 14-lang/23-rule regex Stage 1, 8-node Corrective RAG, 10-node PatchGate</div>
+<div class="term-line"><span class="term-cyan">compliance-checker (ComplianceShield &amp; PatchGate)</span></div>
+<div class="term-line">   • <span class="term-accent">Scanner:</span> 24 rules (5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python ast, plus regex)</div>
 <div class="term-line">   • <span class="term-green">Safety Gates:</span> Deterministic Wall (path-jail/LOC/AST/SAST), --network=none sandbox, HMAC HITL, 12 MCP tools</div>
-<div class="term-line">   • <span class="term-accent">Live Showcase App:</span> <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="term-accent">https://joelaah.github.io/compliance-checker/</a></div>
+<div class="term-line">   • <span class="term-accent">Verification:</span> 90 CI gate tests (patchgate-ci.yml), 27 cortex tests verified locally</div>
 <div class="term-line">   • <span class="term-cyan">GitHub Repository:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
 
     projects: () => `
-<div class="term-line"><span class="term-cyan">1. ComplianceShield &amp; PatchGate</span> (Polyglot SAST &amp; Bounded Remediation)</div>
-<div class="term-line">   • 14-lang Stage 1 regex + 8-node Corrective RAG + 10-node PatchGate + 12 MCP tools</div>
-<div class="term-line">   • Live: <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="term-accent">https://joelaah.github.io/compliance-checker/</a></div>
+<div class="term-line"><span class="term-cyan">1. PatchBench</span> (Deterministic Python LLM Evaluation Harness)</div>
+<div class="term-line">   • Zero-LLM-judge grading with AST anti-cheat and isolated worktree / Docker sandboxes</div>
+<div class="term-line">   • search_replace lifted strict pass@1 from 0/75 to 62/75 (82.7%, p &lt;= 0.000004); 53/53 pytest in CI</div>
+<div class="term-line">   • Repo: <a href="https://github.com/joelaah/patchbench" target="_blank" class="term-accent">https://github.com/joelaah/patchbench</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">2. PulseFit AI</span> (Two-Stage Grounded RAG &amp; Fitness Marketplace)</div>
-<div class="term-line">   • Stack: Flutter Web, FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), Gemini 2.5 Flash</div>
-<div class="term-line">   • Guardrails: Pre-prompt Python sports math (fitness_math.py) · 677/677 Dart + 108/108 RAG tests</div>
-<div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>
+<div class="term-line"><span class="term-cyan">2. compliance-checker</span> (Polyglot SAST &amp; Bounded Remediation)</div>
+<div class="term-line">   • 24 rules (5 Tree-sitter JS/TS AST, 5 Python ast, regex) + bounded LangGraph remediation + 12 MCP tools</div>
+<div class="term-line">   • Repo: <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-accent">https://github.com/joelaah/compliance-checker</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">3. JOB SeArCh</span> (Autonomous Semantic Career Engine)</div>
-<div class="term-line">   • Stack: Flutter Web, FastAPI, Supabase pgvector (768d), Groq/Gemini, RAM-only LocalCredential vault</div>
-<div class="term-line">   • Tests: 36/36 Flutter tests + 28/28 Backend API tests</div>
-<div class="term-line">   • Live: <a href="https://joelaah.github.io/Job-Searcher/" target="_blank" class="term-cyan">https://joelaah.github.io/Job-Searcher/</a></div>
-<br>
-<div class="term-line"><span class="term-cyan">4. Grace &amp; Growth</span> (Contemplative Scripture Engine)</div>
-<div class="term-line">   • Stack: Flutter Web/Mobile, offline-first helloao.org caching, optional Supabase sync, 342/342 Flutter tests</div>
-<div class="term-line">   • Live: <a href="https://joelaah.github.io/grace-and-growth/" target="_blank" class="term-accent">https://joelaah.github.io/grace-and-growth/</a></div>
-<br>
-<div class="term-line"><span class="term-cyan">5. Vector Search &amp; FastAPI Lab</span> (Illustrative Architecture Simulator)</div>
-<div class="term-line">   • Content: Multi-Layer HNSW Graph, FastAPI Pydantic Validator, 768-D Vector Geometry, Two-Stage RAG</div>
-<div class="term-line">   • Live: <a href="interactive_learning_hub.html" class="term-accent">Open Systems Lab ↗</a></div>`,
+<div class="term-line"><span class="term-cyan">3. PulseFit AI</span> (Two-Stage RAG API &amp; Flutter Client)</div>
+<div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), Gemini 2.5 Flash, Supabase RLS</div>
+<div class="term-line">   • Tests: 108/108 RAG pytest · 199 passed, 1 skipped Python CI (200 local)</div>
+<div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>`,
 
-    arcade: () => `
-<div class="term-line"><span class="term-cyan">⚡ Vector Search &amp; FastAPI Systems Architecture Lab</span></div>
-<div class="term-line">   • <span class="term-accent">Modules:</span> 4 Interactive Production Simulators</div>
-<div class="term-line">   • <span class="term-accent">Simulators:</span> Multi-Layer Qdrant HNSW Graph Walk, FastAPI Pydantic Validator, 768-D Vector Geometry Playground, Two-Stage RAG Pipeline Stepper</div>
-<div class="term-line">   • <span class="term-green">Live Lab:</span> <a href="interactive_learning_hub.html" class="term-accent">Launch Vector &amp; FastAPI Systems Lab ↗</a></div>`,
+    arcade: () => `<div class="term-line">Systems Lab has been archived. See <a href="projects.html" class="term-accent">projects.html</a>.</div>`,
 
     hub: () => commands.arcade(),
     learn: () => commands.arcade(),
 
     skills: () => `
-<div class="term-line"><span class="term-cyan">Languages:</span> Dart, Python 3.12, JavaScript (ES6+), SQL, HTML5/CSS3</div>
-<div class="term-line"><span class="term-cyan">Frontend:</span> Flutter (Web & Mobile), BLoC / Riverpod, CanvasKit, Glassmorphism UI</div>
-<div class="term-line"><span class="term-cyan">AI & Vector:</span> Groq LPU / LLM (Groq LPU), Supabase pgvector, Qdrant Cloud, Cohere Rerank v3.5, FastEmbed (768d), Gemini Flash</div>
-<div class="term-line"><span class="term-cyan">Backend:</span> FastAPI, Pydantic v2, Uvicorn, SlowAPI, REST microservices</div>
-<div class="term-line"><span class="term-cyan">Databases:</span> PostgreSQL 15, HNSW cosine index, Firestore, HTML5 localStorage</div>
-<div class="term-line"><span class="term-cyan">Security:</span> Zero-Knowledge client-side RAM vaulting, Anti-SSRF crawler defense</div>`,
+<div class="term-line"><span class="term-cyan">Languages:</span> Python 3.12, Dart, TypeScript/JavaScript, SQL</div>
+<div class="term-line"><span class="term-cyan">Backend &amp; Evals:</span> FastAPI, Pydantic v2, pytest, AST/Tree-sitter, LangGraph, MCP, Docker</div>
+<div class="term-line"><span class="term-cyan">AI &amp; Vector:</span> Qdrant Cloud HNSW, Supabase pgvector, LanceDB, Cohere rerank-v3.5, Gemini, Groq</div>
+<div class="term-line"><span class="term-cyan">Data &amp; Security:</span> PostgreSQL RLS, HMAC-SHA256, X25519 + AES-256-GCM, git worktrees</div>`,
 
     metrics: () => `
-<div class="term-line"><span class="term-green">✔ Vector Pipelines:</span> 768-D Qdrant Cosine HNSW (Top-25 → 3 Cohere) &amp; Supabase pgvector</div>
-<div class="term-line"><span class="term-green">✔ Math Grounding:</span> Pre-prompt deterministic Python analytics (fitness_math.py)</div>
-<div class="term-line"><span class="term-green">✔ Remediation Safety:</span> Deterministic Wall + --network=none sandbox + HMAC HITL gate</div>
-<div class="term-line"><span class="term-green">✔ Verified Suites:</span> 118/118 ComplianceShield · 677/677 + 108/108 PulseFit · 342/342 Grace &amp; Growth · 36/36 + 28/28 JOB SeArCh</div>`,
+<div class="term-line"><span class="term-green">PatchBench:</span> 53/53 pytest in CI · 25/25 oracle checks · pass@1 0/75 → 62/75 (search_replace)</div>
+<div class="term-line"><span class="term-green">compliance-checker:</span> 90 CI gate tests · 59 AST/wall tests · 27 cortex tests · 118 offline collected</div>
+<div class="term-line"><span class="term-green">PulseFit AI:</span> 108/108 RAG pytest · 199 passed, 1 skipped Python CI (200 local)</div>`,
 
     whoami: () => `
-<div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Full-Stack &amp; AI Systems Engineer based in India (GMT+5:30).</div>
-<div class="term-line">Specialized in coupling high-dimensional vector search with deterministic microservices so AI applications behave predictably in production.</div>`,
+<div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Python backend engineer based in India (GMT+5:30).</div>
+<div class="term-line">Focused on deterministic AI evaluation harnesses, static analysis, and reliable backend systems.</div>`,
 
     contact: () => `
-<div class="term-line">✉ Email:   <a href="mailto:joelapachuau64@gmail.com" class="term-accent">joelapachuau64@gmail.com</a></div>
-<div class="term-line">💻 GitHub:  <a href="https://github.com/joelaah" target="_blank" class="term-accent">github.com/joelaah</a></div>
-<div class="term-line">📱 Phone:   +91 9366797268</div>`,
+<div class="term-line">Email:  <a href="mailto:joelapachuau64@gmail.com" class="term-accent">joelapachuau64@gmail.com</a></div>
+<div class="term-line">GitHub: <a href="https://github.com/joelaah" target="_blank" class="term-accent">github.com/joelaah</a></div>`,
 
     clear: () => {
       body.innerHTML = '';
@@ -973,31 +954,7 @@ function initVideoDemo() {
     modalJumpBtn.addEventListener('click', (e) => {
       e.preventDefault();
       closeVideoModal();
-      scrollToJobSearchDemo();
     });
-  }
-
-  // Smooth scroll and pulse highlight for all anchors pointing to #job-search-demo
-  document.querySelectorAll('a[href="#job-search-demo"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      scrollToJobSearchDemo();
-    });
-  });
-
-  function scrollToJobSearchDemo() {
-    const target = document.getElementById('job-search-demo');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      target.classList.add('video-spotlight-active');
-      const inlineVideo = document.getElementById('job-search-inline-video');
-      if (inlineVideo) {
-        inlineVideo.focus();
-      }
-      setTimeout(() => {
-        target.classList.remove('video-spotlight-active');
-      }, 2500);
-    }
   }
 }
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Joel Lalruatkima — Resume | Full-Stack &amp; AI Systems Engineer</title>
-  <meta name="description" content="Resume of Joel Lalruatkima — Full-Stack &amp; AI Systems Engineer. Creator of PatchBench, ComplianceShield &amp; PatchGate, PulseFit AI, and Job Searcher.">
+  <meta name="description" content="Resume of Joel Lalruatkima — Python Backend &amp; AI Systems Engineer. Creator of PatchBench, ComplianceShield &amp; PatchGate, and PulseFit AI.">
   <link rel="canonical" href="https://joelaah.github.io/resume.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
@@ -296,13 +296,10 @@
     </section>
 
     <section>
-      <h2>Open-Source Contributions (Open Pull Requests)</h2>
+      <h2>Open-Source Contributions</h2>
       <ul class="project-bullets">
-        <li><strong><a href="https://github.com/pola-rs/polars/pull/31729" target="_blank">pola-rs/polars#31729</a></strong> <em>(Rust, Draft)</em> — Fixed divide-by-zero panic in <code>DatetimeChunked::round</code> fast path.</li>
-        <li><strong><a href="https://github.com/payloadcms/payload/pull/20679" target="_blank">payloadcms/payload#20679</a> &amp; <a href="https://github.com/payloadcms/payload/pull/20680" target="_blank">#20680</a></strong> <em>(TypeScript / UI)</em> — Wrapped document controls on narrow viewports across <code>main</code> and <code>3.x</code>.</li>
-        <li><strong><a href="https://github.com/clap-rs/clap/pull/6599" target="_blank">clap-rs/clap#6599</a></strong> <em>(Rust, Draft)</em> — Preserved compiler diagnostic spans with <code>quote_spanned!</code> in derive macros.</li>
-        <li><strong><a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript / Vitest)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser with Vitest regression tests.</li>
-        <li><strong><a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart / Flutter)</em> — Allowed background update checks on working VPN-only networks.</li>
+        <li><strong><a href="https://github.com/AutomatosAI/automatos-ai/pull/1901" target="_blank">AutomatosAI/automatos-ai#1901</a></strong> <em>(Python, merged)</em> — Re-raised <code>HTTPException</code> in credential endpoints (#1059).</li>
+        <li><strong><a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript / Vitest, open)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser with Vitest regression tests.</li>
       </ul>
     </section>
 
@@ -337,8 +334,8 @@
           <a href="https://joelaah.github.io/project-compliance-checker.html" target="_blank">Case Study</a>
         </div>
         <ul class="project-bullets">
-          <li>Built a 14+ language, 23-rule regex/AST static security scanner covering 7 regulatory packs (SOC 2, HIPAA, GDPR, COPPA, DPDP, PCI-DSS, CCPA) and an 8-node Corrective Policy RAG pipeline using hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>).</li>
-          <li>Engineered <em>PatchGate</em>, a 10-node cyclic LangGraph remediation agent behind a Deterministic Wall (path-jail, test-tampering block, <code>&lt;= 3</code> files / <code>&lt;= 120</code> LOC cap, <code>ast.parse()</code>, SAST re-scan), <code>--network=none</code> sandbox <code>pytest</code>, 12 typed MCP tools, and HMAC-SHA256 HITL PR gating (<strong>118/118 offline pytest verified; 90 in CI gate</strong>).</li>
+          <li>Built a 24-rule static security scanner (5 Tree-sitter JS/JSX/TS/TSX AST rules, 5 Python <code>ast</code> rules, plus polyglot regex checks) paired with a Corrective Policy RAG pipeline using hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>).</li>
+          <li>Engineered <em>PatchGate</em>, a bounded LangGraph remediation agent behind a Deterministic Wall (path-jail, test-tampering block, <code>&lt;= 3</code> files / <code>&lt;= 120</code> LOC cap, <code>ast.parse()</code>, SAST re-scan), <code>--network=none</code> sandbox <code>pytest</code>, 12 typed MCP tools, and HMAC-SHA256 HITL PR gating (<strong>90 CI gate tests passing</strong> in <code>patchgate-ci.yml</code>; <strong>27 cortex tests</strong> verified locally; 118 offline collected).</li>
         </ul>
       </div>
 
@@ -360,20 +357,6 @@
         </ul>
       </div>
 
-      <div class="project-item">
-        <div class="project-header">
-          <span class="project-title">Job Searcher — Semantic Job Matching &amp; ATS Automation</span>
-          <span class="exp-date">2024 – Present</span>
-        </div>
-        <div class="project-meta">
-          Python FastAPI, Supabase pgvector, FastEmbed, Playwright, Flutter Web &middot;
-          <a href="https://github.com/joelaah/Job-Searcher" target="_blank">Code</a> &middot;
-          <a href="https://joelaah.github.io/Job-Searcher/" target="_blank">Demo</a>
-        </div>
-        <ul class="project-bullets">
-          <li>Indexed candidate profiles and live Greenhouse, Ashby, and Lever postings into a 768-dim Supabase <code>pgvector</code> HNSW space with SSRF URL guards, SlowAPI rate limits, and a RAM-only credential vault (<strong>28/28 backend unittest</strong> &amp; <strong>36/36 Flutter tests</strong>).</li>
-        </ul>
-      </div>
     </section>
 
     <section>
@@ -381,10 +364,6 @@
       <div class="edu-item">
         <span><strong>Application Developer – Web &amp; Mobile (NSQF Level 5, Grade A)</strong> &middot; IT-ITeS SSC NASSCOM &amp; NCVET &middot; 540-Hr (QP: <code>ADMZA0021QG-05-IT-06512-2023-V1.1</code>)</span>
         <span class="exp-date">Nov 2024</span>
-      </div>
-      <div class="edu-item">
-        <span><strong>Bachelor of Business Administration (BBA)</strong> &middot; Indira Gandhi National Open University (IGNOU)</span>
-        <span class="exp-date">In Progress</span>
       </div>
     </section>
   </main>
