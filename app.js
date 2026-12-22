@@ -423,8 +423,8 @@ top_chunks = [
 ]`
   },
   gemini: {
-    title: "Gemini 2.5 Flash — Grounded Generation",
-    desc: "Google Gemini 2.5 Flash generates structured progressive overload plans with low-temperature decoding (0.0 default in generate.py; 0.2 in api.py; 0.1 in nutrition_router.py). Deterministic stats + reranked evidence are combined in a single grounded prompt. Pydantic validates the JSON schema before returning to the client.",
+    title: "gemini-3.5-flash-lite — Grounded Generation",
+    desc: "Google gemini-3.5-flash-lite generates structured progressive overload plans with low-temperature decoding (0.0 default in generate.py; 0.2 in api.py; 0.1 in nutrition_router.py). Deterministic stats + reranked evidence are combined in a single grounded prompt. Pydantic validates the JSON schema before returning to the client.",
     list: [
       "Low-temperature decoding (0.0 default in generate.py; 0.2 in api.py; 0.1 in nutrition_router.py)",
       "System guardrail: 'Answer ONLY using provided context'",
@@ -444,7 +444,7 @@ DO NOT recalculate volume. Use only provided facts.
 """
 
 response = gemini_client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents=prompt,
     config=GenerateContentConfig(
         temperature=0.2,
@@ -790,7 +790,7 @@ function initTerminal() {
 <div class="term-line">   • Repo: <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-accent">https://github.com/joelaah/compliance-checker</a></div>
 <br>
 <div class="term-line"><span class="term-cyan">3. PulseFit AI</span> (Two-Stage RAG API &amp; Flutter Client)</div>
-<div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), Gemini 2.5 Flash, Supabase RLS</div>
+<div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), gemini-3.5-flash-lite, Supabase RLS</div>
 <div class="term-line">   • Tests: 108/108 RAG pytest · 199 passed, 1 skipped Python CI (200 local)</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>`,
 

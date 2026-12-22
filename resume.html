@@ -299,10 +299,10 @@
       <h2>Open-Source Contributions</h2>
       <ul class="project-bullets">
         <li><strong>Merged — <a href="https://github.com/AutomatosAI/automatos-ai/pull/1901" target="_blank">AutomatosAI/automatos-ai#1901</a></strong> <em>(Python)</em> — Re-raised <code>HTTPException</code> in credential endpoints (#1059).</li>
+        <li><strong>Open (approved by maintainer) — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> — Allowed background update checks on working VPN-only networks (#3645).</li>
         <li><strong>Open — <a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser.</li>
         <li><strong>Open — <a href="https://github.com/pola-rs/polars/pull/31729" target="_blank">pola-rs/polars#31729</a></strong> <em>(Rust)</em> — Avoided divide-by-zero panic in <code>DatetimeChunked::round</code> fast path.</li>
         <li><strong>Open — <a href="https://github.com/clap-rs/clap/pull/6599" target="_blank">clap-rs/clap#6599</a></strong> <em>(Rust)</em> — Preserved derive spans with <code>quote_spanned!</code>.</li>
-        <li><strong>Open — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> · <strong><a href="https://github.com/payloadcms/payload/pull/20679" target="_blank">payloadcms/payload#20679</a></strong> <em>(TypeScript)</em>.</li>
       </ul>
     </section>
 
@@ -355,7 +355,7 @@
           <a href="https://joelaah.github.io/project-pulsefit.html" target="_blank">Case Study</a>
         </div>
         <ul class="project-bullets">
-          <li>Architected a FastAPI service pairing deterministic pre-prompt sports math (<code>fitness_math.py</code>) with two-stage retrieval (Qdrant HNSW top-25 + Cohere <code>rerank-v3.5</code> top-3 + Gemini 2.5 Flash) and a 4-tier schema-drift/fallback cascade (<strong>108/108 RAG pytest passing</strong>).</li>
+          <li>Architected a FastAPI service pairing deterministic pre-prompt sports math (<code>fitness_math.py</code>) with two-stage retrieval (Qdrant HNSW top-25 + Cohere <code>rerank-v3.5</code> top-3 + <code>gemini-3.5-flash-lite</code>) and a 4-tier schema-drift/fallback cascade (<strong>108/108 RAG pytest passing</strong>).</li>
           <li>Shipped an offline-first Flutter client with X25519 + AES-256-GCM chat encryption (static keys; no forward secrecy), sandbox split-payment flows, and Supabase PostgreSQL RLS (11 tables, 39 policies), verified by <strong>677/677 Dart CI tests</strong> and <strong>199 passed / 1 skipped Python CI tests</strong> (200 locally); local mock Locust load test hit 676.17 RPS at 500 users against <code>mock_supabase_server.py</code>.</li>
         </ul>
       </div>
