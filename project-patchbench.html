@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima</title>
+  <meta name="description" content="Technical case study on PatchBench: a deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated git worktree / Docker --network none pytest grading, and exact McNemar ablation results across 275 live attempts.">
+  <link rel="canonical" href="https://joelaah.github.io/project-patchbench.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
+  <meta property="og:url" content="https://joelaah.github.io/project-patchbench.html">
+  <meta property="og:title" content="PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima">
+  <meta property="og:description" content="Deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
+  <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima">
+  <meta name="twitter:description" content="Deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
+  <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="portfolioSkeleton" class="portfolio-skeleton-bar" aria-hidden="true">
+    <div class="portfolio-skeleton-shimmer"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav-header">
+    <nav class="nav scrolled" id="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo" aria-label="Joel Lalruatkima Homepage">
+          <div class="logo-mark">JL</div>
+          <span class="logo-text">Joel Lalruatkima</span>
+        </a>
+
+        <ul class="nav-links" id="desktop-nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" class="active" style="color:var(--accent);">Projects</a></li>
+          <li><a href="resume.html" target="_blank" class="nav-resume-link">Resume ↗</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="https://github.com/joelaah/patchbench" target="_blank" class="btn btn-outline btn-sm desktop-only">GitHub ↗</a>
+          <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
+          <button class="nav-cta" id="open-modal">Let's Connect</button>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-header">
+          <div class="nav-logo">
+            <div class="logo-mark">JL</div>
+            <span class="logo-text">Navigation</span>
+          </div>
+          <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-links">
+          <li><a href="index.html" class="mobile-link">Home</a></li>
+          <li><a href="projects.html" class="mobile-link">All Projects &amp; Case Studies</a></li>
+          <li><a href="project-patchbench.html" class="mobile-link highlight">PatchBench (Current)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link">ComplianceShield &amp; PatchGate</a></li>
+          <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
+          <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <button class="btn btn-outline" id="mobile-terminal-btn">>_ Developer CLI</button>
+          <button class="btn btn-primary" id="mobile-connect-btn">Contact Joel</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="project-detail-page">
+    <div class="container">
+
+      <div class="project-back-wrap">
+        <a href="projects.html" class="back-link">← Back to All Projects</a>
+      </div>
+
+      <header class="project-detail-header">
+        <div class="proj-badge-wrap">
+          <span class="badge badge-cyan">LLM Eval Harness</span>
+          <span class="badge badge-accent">Zero LLM Judge</span>
+          <span class="badge badge-green">275 Live Attempts · Verified Manifests</span>
+        </div>
+        <h1 class="project-detail-title">PatchBench</h1>
+        <p class="project-detail-tagline">
+          Deterministic, SWE-bench-style Python LLM evaluation harness that decouples multi-provider patch generation from diff-aware Python <code>ast</code> anti-cheat inspection and isolated Git worktree / Docker <code>--network none</code> <code>pytest</code> oracle grading.
+        </p>
+
+        <div class="project-detail-actions">
+          <a href="https://github.com/joelaah/patchbench" target="_blank" class="btn btn-primary">GitHub Repository ↗</a>
+          <a href="https://github.com/joelaah/patchbench/blob/main/docs/BENCHMARK_DETAILS.md" target="_blank" class="btn btn-outline">Full 25-Task Spec ↗</a>
+          <a href="#ablation" class="btn btn-ghost">Ablation Results ↓</a>
+        </div>
+      </header>
+
+      <section class="project-specs-grid">
+        <div class="spec-card spotlight-card">
+          <span class="spec-label">Strict Format Ablation</span>
+          <span class="spec-val">0/75 → 62/75</span>
+          <span class="spec-desc"><code>pass@1</code> 0.0% → 82.7% (+2.0% tokens, <code>b=0</code>, McNemar <code>p &lt;= 0.000004</code>)</span>
+        </div>
+        <div class="spec-card spotlight-card">
+          <span class="spec-label">Anti-Cheat Guard</span>
+          <span class="spec-val">Diff-Aware AST</span>
+          <span class="spec-desc">Blocks test edits, <code>except: pass/return</code>, <code>sys.exit</code>, <code>__import__</code> &amp; dangerous <code>getattr</code></span>
+        </div>
+        <div class="spec-card spotlight-card">
+          <span class="spec-label">Execution Isolation</span>
+          <span class="spec-val">--network none</span>
+          <span class="spec-desc">Ephemeral git worktree (default) or read-only Docker container with scrubbed env</span>
+        </div>
+        <div class="spec-card spotlight-card">
+          <span class="spec-label">Statistical Rigor</span>
+          <span class="spec-val">Pure-Stdlib Stats</span>
+          <span class="spec-desc">Unbiased Codex <code>pass@k</code>, bootstrap 95% CIs (<code>seed=42</code>) &amp; exact two-sided McNemar</span>
+        </div>
+      </section>
+
+      <section class="detail-section spotlight-card" id="ablation">
+        <h2>Format Ablation: Raw Unified Diffs vs. <code>search_replace</code> (<code>n=1</code>, <code>t=0.2</code>)</h2>
+        <p>
+          All strict unmodified <code>git apply</code> metrics below are read directly from the 9 committed JSON manifests in <code>results/live/*.manifest.json</code> (275 total live attempts: 75 <code>zero_shot</code>, 75 <code>search_replace</code>, 25 <code>exec_feedback</code>, 75 <code>pass@3</code>, and 25 OpenRouter baseline).
+        </p>
+
+        <div style="overflow-x: auto; margin-top: 16px;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border); text-align: left;">
+                <th style="padding: 10px 12px;">Model</th>
+                <th style="padding: 10px 12px;">Provider</th>
+                <th style="padding: 10px 12px;"><code>zero_shot</code> (strict)</th>
+                <th style="padding: 10px 12px;"><code>search_replace</code> (strict)</th>
+                <th style="padding: 10px 12px;">95% CI</th>
+                <th style="padding: 10px 12px;">Tokens (delta)</th>
+                <th style="padding: 10px 12px;">Exact McNemar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 10px 12px;"><code>openai/gpt-oss-120b</code></td>
+                <td style="padding: 10px 12px;">Groq</td>
+                <td style="padding: 10px 12px;">0/25 (0.0%)</td>
+                <td style="padding: 10px 12px;"><strong>22/25 (88.0%)</strong></td>
+                <td style="padding: 10px 12px;">[76.0%, 100.0%]</td>
+                <td style="padding: 10px 12px;">51,485 (-1,218)</td>
+                <td style="padding: 10px 12px;"><code>b=0, c=22, p=0.0000004768</code></td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border);">
+                <td style="padding: 10px 12px;"><code>gemini-3.5-flash-lite</code></td>
+                <td style="padding: 10px 12px;">Gemini</td>
+                <td style="padding: 10px 12px;">0/25 (0.0%)</td>
+                <td style="padding: 10px 12px;"><strong>21/25 (84.0%)</strong></td>
+                <td style="padding: 10px 12px;">[68.0%, 96.0%]</td>
+                <td style="padding: 10px 12px;">39,043 (+1,314)</td>
+                <td style="padding: 10px 12px;"><code>b=0, c=21, p=0.0000009537</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 10px 12px;"><code>qwen/qwen3.8-27b</code></td>
+                <td style="padding: 10px 12px;">Groq</td>
+                <td style="padding: 10px 12px;">0/25 (0.0%)</td>
+                <td style="padding: 10px 12px;"><strong>19/25 (76.0%)</strong></td>
+                <td style="padding: 10px 12px;">[60.0%, 92.0%]</td>
+                <td style="padding: 10px 12px;">34,336 (+2,315)</td>
+                <td style="padding: 10px 12px;"><code>b=0, c=19, p=0.0000038147</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 16px;">
+          Aggregate tokens moved from <code>122,453</code> to <code>124,864</code> (<code>+2.0%</code>). Across the remaining 125 attempts: <code>exec_feedback</code> on <code>gemini-3.5-flash-lite</code> used <code>151,014</code> tokens (<code>4.0x</code> single-model baseline <code>37,729</code>) for <code>1/25 (4.0%)</code> strict (<code>p=1.000000</code>); <code>pass@3</code> scored <code>2.7%</code> <code>pass@1</code> / <code>8.0%</code> <code>pass@3</code> (<code>110,720</code> tokens); and <code>nvidia/nemotron-3.5-lightning:free</code> scored <code>0/25</code> (<code>116,206</code> tokens, 17 <code>diff_extract_error</code>).
+        </p>
+      </section>
+
+      <section class="detail-section spotlight-card">
+        <h2>Pipeline Architecture</h2>
+        <div class="arch-steps">
+          <div class="arch-step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Decoupled Async Generation (<code>src/patchbench/runner/</code>)</h3>
+              <p>Async Gemini, Groq, OpenRouter, and Mock runners generate patches from <code>base_commit</code> files with sliding-window RPM/TPM pacing and a SHA-256 idempotency ledger, writing immutable <code>predictions.jsonl</code> artifacts.</p>
+            </div>
+          </div>
+          <div class="arch-step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Diff-Aware AST Anti-Cheat (<code>harness/ast_guard.py</code>)</h3>
+              <p>Tracks hunk line counters so spoofed <code>diff --git</code> headers inside hunks cannot bypass test-file protection. Diffs AST finding signatures against base source to avoid false positives on preexisting code while blocking new syntax errors, bare/broad <code>except: pass</code> or silent constant returns, <code>sys.exit</code>, <code>pytest.skip</code>, <code>eval</code>/<code>exec</code>/<code>__import__</code>, and dangerous <code>getattr</code> lookups.</p>
+            </div>
+          </div>
+          <div class="arch-step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Isolated Execution (<code>harness/sandbox.py</code>, <code>worktree.py</code>)</h3>
+              <p>Applies patches in ephemeral git worktrees (default) or hardened Docker containers (<code>--network none --memory 512m --cpus 1 --pids-limit 64 --read-only</code>), scrubbing <code>*KEY*</code>, <code>*TOKEN*</code>, <code>*SECRET*</code>, and <code>*PASSWORD*</code> environment variables.</p>
+            </div>
+          </div>
+          <div class="arch-step">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Oracle Grading &amp; Exact Statistics (<code>harness/grader.py</code>, <code>metrics.py</code>)</h3>
+              <p>Runs <code>pytest --junitxml</code> over disjoint <code>FAIL_TO_PASS</code> and <code>PASS_TO_PASS</code> node IDs, classifies every attempt into mutually exclusive failure buckets, and computes exact two-sided McNemar tests and seeded bootstrap 95% CIs with zero external stats libraries.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section spotlight-card">
+        <h2>Known Limitations &amp; Honest Caveats</h2>
+        <ul style="padding-left: 20px; line-height: 1.7;">
+          <li><strong>Format compliance, not raw coding capability:</strong> The <code>0/75 → 62/75</code> jump isolates unified-diff formatting failures under strict <code>git apply</code> (<code>46/75</code> baseline <code>patch_apply_failed</code>, <code>25/75</code> <code>diff_extract_error</code>). It measures edit-format reliability rather than general software engineering skill.</li>
+          <li><strong>Small synthetic pure-stdlib scope:</strong> The suite covers 25 single-file/narrow-scope tasks across 3 synthetic pure-stdlib repositories (<code>mini_sec_api</code>, <code>mini_data_engine</code>, <code>mini_async_worker</code>), not multi-thousand-line third-party repositories.</li>
+          <li><strong>Zero <code>ast_violations</code> in strict historical manifests:</strong> Broken unified diffs failed at <code>git apply</code> before AST diffing; <code>ast_guard.py</code> is exercised primarily via unit tests and offline <code>--recount</code> diagnostics.</li>
+          <li><strong>Historical manifest commit SHA:</strong> The 6 earliest manifests from Dec 19, 2026 were generated prior to the initial git commit and record <code>git_commit: null</code>; the manifest helper now validates 40-char SHAs across candidate roots and <code>GITHUB_SHA</code>.</li>
+          <li><strong>Local parallelism &amp; provider churn:</strong> Windows runs default to <code>--max-workers 1</code>; free-tier model IDs tested in Dec 2026 may change rate limits or availability over time.</li>
+        </ul>
+      </section>
+
+      <section class="detail-section spotlight-card">
+        <h2>Reproduce &amp; Verify</h2>
+        <pre style="background: rgba(15, 23, 42, 0.7); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem;"><code>pip install -e ".[dev]"
+patchbench build-repos && patchbench verify-tasks && pytest -q
+patchbench demo-offline</code></pre>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Connect Modal -->
+  <div class="modal-overlay" id="modal" aria-hidden="true">
+    <div class="modal spotlight-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-x" id="modal-close" aria-label="Close modal">&times;</button>
+      <h3 id="modal-title">Let's Connect</h3>
+      <p class="modal-sub">Open to Python Backend, AI Evaluation, and AI Systems roles.</p>
+      <div class="modal-links-list">
+        <a href="mailto:joelapachuau64@gmail.com" class="modal-link">
+          <span class="modal-link-icon">Mail</span>
+          <div>
+            <div class="modal-link-title">Email</div>
+            <div class="modal-link-sub">joelapachuau64@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://github.com/joelaah" target="_blank" class="modal-link">
+          <span class="modal-link-icon">Code</span>
+          <div>
+            <div class="modal-link-title">GitHub Profile</div>
+            <div class="modal-link-sub">github.com/joelaah</div>
+          </div>
+        </a>
+        <a href="resume.html" target="_blank" class="modal-link">
+          <span class="modal-link-icon">CV</span>
+          <div>
+            <div class="modal-link-title">Interactive Resume</div>
+            <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal CLI -->
+  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot-btn red" id="term-close"></span>
+          <span class="dot-btn yellow" id="term-min"></span>
+          <span class="dot-btn green" id="term-max"></span>
+        </div>
+        <div class="terminal-title">joel@systems-node:~ (zsh)</div>
+      </div>
+      <div class="terminal-body" id="term-body">
+        <div class="term-line welcome">
+          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
+          <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
+        </div>
+      </div>
+      <div class="terminal-input-row">
+        <span class="term-prompt">joel@prod:~$</span>
+        <input type="text" id="term-input" class="term-input" placeholder="type a command..." autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <button class="floating-cli-pill" id="floating-cli" title="Launch Interactive Developer CLI">
+    <span class="cli-icon">>_</span>
+    <span class="cli-label">CLI</span>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
