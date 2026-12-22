@@ -424,14 +424,14 @@ top_chunks = [
   },
   gemini: {
     title: "Gemini 2.5 Flash — Grounded Generation",
-    desc: "Google Gemini 2.5 Flash generates structured progressive overload plans at temperature=0.0. Deterministic stats + reranked evidence are combined in a single grounded prompt. Pydantic validates the JSON schema before returning to the client.",
+    desc: "Google Gemini 2.5 Flash generates structured progressive overload plans with low-temperature decoding (0.0 default in generate.py; 0.2 in api.py; 0.1 in nutrition_router.py). Deterministic stats + reranked evidence are combined in a single grounded prompt. Pydantic validates the JSON schema before returning to the client.",
     list: [
-      "temperature=0.0 for deterministic greedy decoding",
+      "Low-temperature decoding (0.0 default in generate.py; 0.2 in api.py; 0.1 in nutrition_router.py)",
       "System guardrail: 'Answer ONLY using provided context'",
       "Output conforms to Pydantic WorkoutPlan schema",
-      "Sub-800ms end-to-end round trip"
+      "Schema-drift tolerant Pydantic v2 fallback cascade"
     ],
-    code: `# api.py - Guarded Structured Synthesis
+    code: `# api.py - Guarded Structured Synthesis (temperature=0.2; generate.py default=0.0)
 prompt = f"""
 [DETERMINISTIC STATS]:
 {json.dumps(deterministic_stats)}
@@ -447,7 +447,7 @@ response = gemini_client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
     config=GenerateContentConfig(
-        temperature=0.0,
+        temperature=0.2,
         response_mime_type="application/json",
         response_schema=WorkoutPlanRecommendation
     )
@@ -555,7 +555,7 @@ function initSastSimulator() {
     secrets: {
       file: 'config/production.env',
       code: `AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\nAWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\nOPENAI_API_KEY=sk-proj-DEMO_TEST_KEY_48291048294829104829\nDATABASE_URL=postgres://root:SuperSecret2024!@cluster.internal:5432/db`,
-      badge: '🚨 CRITICAL SECRET EXPOSURE',
+      badge: 'CRITICAL SECRET EXPOSURE',
       badgeColor: '#f43f5e',
       latency: 'AST Parse: 3.8ms · Shannon H: 4.82 bits/char',
       details: `<div style="margin-bottom:8px;"><strong style="color:#f43f5e;">Violation:</strong> Hardcoded cloud credentials with high Shannon entropy (>3.4 bits/char).</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Framework Controls:</strong> SOC 2 CC6.1, ISO 27001 A.8.24, NIST CSF PR.AC-1.</div><div style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#fca5a5;">Remediation: Migrate credentials to AWS Secrets Manager or client-side volatile RAM vault.</div>`
@@ -563,7 +563,7 @@ function initSastSimulator() {
     sqli: {
       file: 'controllers/auth.js',
       code: `app.post('/api/auth/login', async (req, res) => {\n  const { user, pass } = req.body;\n  // CRITICAL: Unsanitized input concatenation allows authentication bypass!\n  const query = "SELECT * FROM users WHERE username = '" + user + "' AND pass = '" + pass + "'";\n  const result = await db.query(query);\n  res.json(result);\n});`,
-      badge: '🚨 SQL INJECTION (CWE-89)',
+      badge: 'SQL INJECTION (CWE-89)',
       badgeColor: '#f43f5e',
       latency: 'AST Parse: 2.9ms · AST Nodes: 42',
       details: `<div style="margin-bottom:8px;"><strong style="color:#f43f5e;">Violation:</strong> Direct string concatenation into database query allows SQL syntax injection.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Framework Controls:</strong> SOC 2 CC6.6, OWASP Top 10 A03:2021-Injection, ISO 27001 A.8.28.</div><div style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#fca5a5;">Fix: Use parameterized statements ($1, $2) and enforce Row-Level Security (RLS).</div>`
@@ -571,15 +571,15 @@ function initSastSimulator() {
     coppa: {
       file: 'lib/screens/register.dart',
       code: `class RegisterScreen extends StatelessWidget {\n  // CRITICAL: Account creation flow collects PII without minor age gate!\n  void handleRegistration(String email, String password) {\n    AuthService.register(email: email, password: password);\n  }\n}`,
-      badge: '👶 COPPA / MINOR PRIVACY GAP',
+      badge: 'COPPA / MINOR PRIVACY GAP',
       badgeColor: '#f59e0b',
-      latency: 'AST Parse: 4.1ms · 195 Nations Checked',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#f59e0b;">Violation:</strong> User onboarding collects identity without Date-of-Birth verification or Parental Consent.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Regulatory Citation:</strong> US COPPA (15 U.S.C. § 6501), India DPDP 2023 Sec 9, GDPR Art 8.</div><div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#fde68a;">Impact: Blocks launch in 195/195 jurisdictions worldwide until DOB gate is enforced.</div>`
+      latency: '24 Rules · Python & JS/TS AST/Regex (UI Sim)',
+      details: `<div style="margin-bottom:8px;"><strong style="color:#f59e0b;">Violation:</strong> User onboarding collects identity without Date-of-Birth verification or Parental Consent.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Regulatory Citation:</strong> US COPPA (15 U.S.C. § 6501), India DPDP 2023 Sec 9, GDPR Art 8.</div><div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#fde68a;">Impact: Flagged by stage1_scanner.py regex privacy rules for manual DOB gate review before launch.</div>`
     },
     fonts: {
       file: 'lib/main.dart',
       code: `import 'package:flutter/material.dart';\nimport 'package:google_fonts/google_fonts.dart';\n\nvoid main() {\n  // CRITICAL: Dynamic runtime font download transmits user IP address to Google\n  runApp(const ProductionApp());\n}`,
-      badge: '🔤 GDPR IP EXFILTRATION',
+      badge: 'GDPR IP EXFILTRATION',
       badgeColor: '#f59e0b',
       latency: 'AST Parse: 2.1ms · EU/EEA Blocked',
       details: `<div style="margin-bottom:8px;"><strong style="color:#f59e0b;">Violation:</strong> Dynamic Google Fonts HTTP requests leak end-user IP addresses without explicit opt-in.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Regulatory Citation:</strong> Munich Regional Court (Az. 3 O 17493/20), GDPR Art 6(1).</div><div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#fde68a;">Fix: GoogleFonts.config.allowRuntimeFetching = false; Bundle fonts into assets.</div>`
@@ -587,10 +587,10 @@ function initSastSimulator() {
     secure: {
       file: 'services/auth_hardened.js',
       code: `// Parameterized query with bcrypt password hashing\nconst sql = 'SELECT id, email, pass_hash FROM accounts WHERE email = $1';\nconst result = await db.query(sql, [userEmail]);\n\nif (result.rows.length && await bcrypt.compare(pass, result.rows[0].pass_hash)) {\n  return generateSecureToken(result.rows[0].id);\n}`,
-      badge: '🛡️ CLEAN & COMPLIANT',
+      badge: 'CLEAN & COMPLIANT',
       badgeColor: '#10b981',
-      latency: 'AST Parse: 2.4ms · Zero Flaws',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#10b981;">Assessment:</strong> Code complies with enterprise zero-trust invariants.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Protections:</strong> Parameterized SQL, zero plaintext secret storage, salt-hashed credentials.</div><div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#a7f3d0;">Readiness: 100% Worldwide Launch Allowed across 195 nations.</div>`
+      latency: '24 Rules · Zero Violations (UI Sim)',
+      details: `<div style="margin-bottom:8px;"><strong style="color:#10b981;">Assessment:</strong> Passes the 24 static security rules across Python and JS/TS AST/regex checks.</div><div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Protections:</strong> Parameterized SQL, zero plaintext secret storage, salt-hashed credentials.</div><div style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#a7f3d0;">Verification: PatchGate runs isolated worktree checks and sandboxed pytest before HMAC HITL approval.</div>`
     }
   };
 
@@ -642,9 +642,9 @@ function initVectorSimulator() {
     },
     security: {
       tag: '768-D Vector (SAST + LangGraph + PatchGate)',
-      profile: `Candidate Profile:\n- Skills: Polyglot SAST (14 Langs / 23 Rules), LangGraph, PatchGate Deterministic Wall, MCP Tools, SOC 2 / HIPAA / GDPR\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Lead DevSecOps & AI Systems Architect`,
+      profile: `Candidate Profile:\n- Skills: Polyglot SAST (24 Rules: 5 Tree-sitter JS/TS AST, 5 Python ast, 18 regex-only), LangGraph, PatchGate Deterministic Wall, 12 MCP Tools\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Python Backend & Security Systems Engineer`,
       latency: 'Recall: 16.4ms (UI Sim) · Cosine Sim: 0.956',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Lead Application Security & AI Systems Architect</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> HealthTech / FinTech Audit SaaS</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Architect of ComplianceShield & PatchGate: 14-language SAST, 8-node Corrective RAG, 12 MCP tools, and sandbox-verified HITL remediation."</div>`
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Backend Security & AI Evaluation Engineer</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Developer Security Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Built compliance-checker & PatchGate: 24-rule static scanner, hybrid LanceDB/pgvector policy RAG (RRF k=60), 12 MCP tools, and --network=none sandbox HITL remediation."</div>`
     }
   };
 
@@ -679,7 +679,7 @@ function initCopyButtons() {
       navigator.clipboard.writeText(src.innerText.trim()).then(() => {
         const orig = btn.innerHTML;
         btn.classList.add('copied');
-        btn.textContent = '✓ Copied!';
+        btn.textContent = 'Copied!';
         setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 2000);
       });
     });

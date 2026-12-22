@@ -41,9 +41,9 @@
         </ul>
 
         <div class="nav-actions">
-          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-outline btn-sm desktop-only">🛡️ Live App ↗</a>
+          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-outline btn-sm desktop-only">Live App ↗</a>
           <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
-          <button class="nav-cta" id="open-modal">✉ Let's Connect</button>
+          <button class="nav-cta" id="open-modal">Let's Connect</button>
           <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span class="bar"></span>
             <span class="bar"></span>
@@ -64,15 +64,15 @@
           <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">&times;</button>
         </div>
         <ul class="mobile-links">
-          <li><a href="index.html" class="mobile-link"><span class="link-icon">🏠</span> Home</a></li>
-          <li><a href="projects.html" class="mobile-link"><span class="link-icon">⚡</span> All Projects &amp; Case Studies</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link highlight"><span class="link-icon">🛡️</span> ComplianceShield &amp; PatchGate (Current)</a></li>
+          <li><a href="index.html" class="mobile-link">Home</a></li>
+          <li><a href="projects.html" class="mobile-link">All Projects &amp; Case Studies</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link highlight">ComplianceShield &amp; PatchGate (Current)</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
         <div class="mobile-drawer-footer">
           <button class="btn btn-outline" id="mobile-terminal-btn">>_ Developer CLI</button>
-          <button class="btn btn-primary" id="mobile-connect-btn">✉ Contact Joel</button>
+          <button class="btn btn-primary" id="mobile-connect-btn">Contact Joel</button>
         </div>
       </div>
     </div>
@@ -99,8 +99,8 @@
         </p>
 
         <div class="project-detail-actions">
-          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">🚀 Launch Live React Showcase ↗</a>
-          <a href="#interactive-sast-demo" class="btn btn-outline">⚡ 1-Click SAST Sandbox ↓</a>
+          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch Live React Showcase ↗</a>
+          <a href="#interactive-sast-demo" class="btn btn-outline">SAST Sandbox ↓</a>
           <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="btn btn-ghost">GitHub Repository ↗</a>
         </div>
       </header>
@@ -179,19 +179,19 @@
                 <h3>COPPA &amp; Regional Rules</h3>
                 <span class="tag tag-green">Jurisdictional Gate</span>
               </div>
-              <p>Evaluates minor age-gate / DOB verification requirements and maps launch readiness across 195 countries.</p>
+              <p>Evaluates minor age-gate / DOB verification heuristics and regional privacy policy references.</p>
             </div>
           </div>
         </div>
 
         <div class="content-block">
-          <h2>3. PatchGate Cyclic Remediation, Deterministic Wall &amp; 12 MCP Tools</h2>
+          <h2>3. PatchGate Bounded Remediation, Deterministic Wall &amp; 12 MCP Tools</h2>
           <p>
             Every generated remediation hunk traverses hard deterministic enforcement layers before entering an isolated test sandbox or reaching Human-in-the-Loop approval:
           </p>
           <ol class="deep-list">
             <li>
-              <strong>Stage 1 Polyglot Scanner &amp; 8-Node Corrective RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> executes 23 deterministic regex &amp; AST security rules across 14+ languages, paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
+              <strong>Stage 1 Polyglot Scanner &amp; Policy RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> evaluates 24 rules (5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python <code>ast</code>, 18 regex-only), paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
             </li>
             <li>
               <strong>Bounded PatchGate &amp; Deterministic Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
@@ -205,17 +205,17 @@
         <!-- Interactive Live SAST & Secret Sandbox -->
         <div class="content-block" id="interactive-sast-demo">
           <h2>3.1 Interactive Compliance UI Simulator (Illustrative Demo)</h2>
-          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend engine runs 14-language / 23-rule regex Stage 1 + 8-node LangGraph):</p>
+          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend scanner evaluates 24 rules: 5 Tree-sitter JS/TS AST, 5 Python <code>ast</code>, and 18 regex-only):</p>
 
           <div class="inline-sandbox-widget spotlight-card">
             <div class="inline-sandbox-header">
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent);">⚡ Select Sample Vulnerability Preset:</span>
+              <span style="font-size: 0.85rem; font-weight: 700; color: var(--accent);">Select Sample Vulnerability Preset:</span>
               <div class="sandbox-pill-group" id="sast-sim-tabs">
-                <button class="sandbox-pill-btn active" data-sast="secrets" type="button">🔑 Leaked Cloud Secrets</button>
-                <button class="sandbox-pill-btn" data-sast="sqli" type="button">💉 SQL Injection Flaw</button>
-                <button class="sandbox-pill-btn" data-sast="coppa" type="button">👶 COPPA Minor Age Gate</button>
-                <button class="sandbox-pill-btn" data-sast="fonts" type="button">🔤 Google Fonts IP Leak</button>
-                <button class="sandbox-pill-btn" data-sast="secure" type="button">🛡️ Clean Parameterized Code</button>
+                <button class="sandbox-pill-btn active" data-sast="secrets" type="button">Leaked Cloud Secrets</button>
+                <button class="sandbox-pill-btn" data-sast="sqli" type="button">SQL Injection Flaw</button>
+                <button class="sandbox-pill-btn" data-sast="coppa" type="button">COPPA Minor Age Gate</button>
+                <button class="sandbox-pill-btn" data-sast="fonts" type="button">Google Fonts IP Leak</button>
+                <button class="sandbox-pill-btn" data-sast="secure" type="button">Clean Parameterized Code</button>
               </div>
             </div>
 
@@ -230,14 +230,14 @@
               <div class="sandbox-results-box">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="sast-status-badge">🚨 VULNERABILITY DETECTED</span>
+                    <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="sast-status-badge">VULNERABILITY DETECTED</span>
                     <span style="font-size: 0.78rem; font-family: var(--mono); color: var(--green-bright);" id="sast-latency">Illustrative UI Sim</span>
                   </div>
                   <div id="sast-details" style="font-size: 0.84rem; line-height: 1.5; color: var(--text-2);"></div>
                 </div>
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                   <span style="font-size: 0.78rem; color: var(--text-3);">Illustrative UI simulation</span>
-                  <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">🚀 Launch Full ComplianceShield Engine ↗</a>
+                  <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">Launch ComplianceShield ↗</a>
                 </div>
               </div>
             </div>
@@ -245,7 +245,7 @@
         </div>
 
         <div class="content-block">
-          <h2>4. Key Production Features</h2>
+          <h2>4. Implementation Summary</h2>
           <ul class="features-checklist">
             <li><strong>Web &amp; Dashboard Surfaces:</strong> React/Vite showcase (<code>web/</code>) and Flutter WASM dashboard (<code>dashboard/</code>) alongside the legacy root static UI.</li>
             <li><strong>4-Tier LLM Cascade &amp; FastAPI HITL Server:</strong> Routes remediation across Groq/Gemini fast JSON synthesis, reasoning escalation, schema-drift tolerant templates, and fail-closed escalation with pause/resume REST endpoints.</li>
@@ -290,7 +290,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <div class="modal-icon">✉</div>
+          <div class="modal-icon">M</div>
           <div>
             <h3 class="modal-title">Initiate Contact</h3>
             <p class="modal-sub">Direct channels to Joel Lalruatkima</p>
@@ -300,21 +300,21 @@
       </div>
       <div class="modal-content">
         <a href="mailto:joelapachuau64@gmail.com" class="modal-link">
-          <span class="modal-link-icon">✉</span>
+          <span class="modal-link-icon">Mail</span>
           <div>
             <div class="modal-link-title">Primary Direct Email</div>
             <div class="modal-link-sub">joelapachuau64@gmail.com</div>
           </div>
         </a>
         <a href="https://github.com/joelaah" target="_blank" class="modal-link">
-          <span class="modal-link-icon">💻</span>
+          <span class="modal-link-icon">Code</span>
           <div>
             <div class="modal-link-title">GitHub Profile</div>
             <div class="modal-link-sub">github.com/joelaah</div>
           </div>
         </a>
         <a href="resume.html" target="_blank" class="modal-link">
-          <span class="modal-link-icon">📄</span>
+          <span class="modal-link-icon">CV</span>
           <div>
             <div class="modal-link-title">Interactive Resume</div>
             <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
