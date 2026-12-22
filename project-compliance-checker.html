@@ -95,7 +95,7 @@
         </div>
         <h1 class="project-detail-title">ComplianceShield &amp; PatchGate</h1>
         <p class="project-detail-tagline">
-          Static security scanning (24 rules: 5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python <code>ast</code>, plus regex) paired with <strong>PatchGate</strong> — a bounded LangGraph remediation agent enforcing isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, and HMAC-SHA256 HITL approvals.
+          Static security scanning (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with <strong>PatchGate</strong> — a bounded LangGraph remediation agent enforcing isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, and HMAC-SHA256 HITL approvals.
         </p>
 
         <div class="project-detail-actions">
@@ -130,7 +130,7 @@
         <div class="spec-card spotlight-card">
           <span class="spec-label">MCP &amp; Verification</span>
           <span class="spec-val">12 MCP Tools</span>
-          <span class="spec-desc">90 CI gate tests · 27 cortex tests · 118 offline collected</span>
+          <span class="spec-desc">117 CI gate tests · 118 offline collected</span>
         </div>
       </section>
 
@@ -143,7 +143,7 @@
             Static scanners flood teams with findings while unconstrained coding agents introduce regressions, silent test tampering, or credential leaks when left to edit repositories unchecked. Relying on unverified single-shot LLM diffs breaks determinism and creates unacceptable merge risk.
           </p>
           <p>
-            <strong>ComplianceShield &amp; PatchGate</strong> pairs deterministic detection (24 rules: 5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python <code>ast</code>, plus polyglot regex, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
+            <strong>ComplianceShield &amp; PatchGate</strong> pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
           </p>
         </div>
 
@@ -191,7 +191,7 @@
           </p>
           <ol class="deep-list">
             <li>
-              <strong>Stage 1 Polyglot Scanner &amp; Policy RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> evaluates 24 rules (5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python <code>ast</code>, 18 regex-only), paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
+              <strong>Stage 1 Polyglot Scanner &amp; Policy RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> evaluates 24 rules (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only), paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
             </li>
             <li>
               <strong>Bounded PatchGate &amp; Deterministic Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
@@ -205,7 +205,7 @@
         <!-- Interactive Live SAST & Secret Sandbox -->
         <div class="content-block" id="interactive-sast-demo">
           <h2>3.1 Interactive Compliance UI Simulator (Illustrative Demo)</h2>
-          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend scanner evaluates 24 rules: 5 Tree-sitter JS/TS AST, 5 Python <code>ast</code>, and 18 regex-only):</p>
+          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend scanner evaluates 24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only):</p>
 
           <div class="inline-sandbox-widget spotlight-card">
             <div class="inline-sandbox-header">

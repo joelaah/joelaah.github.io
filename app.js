@@ -642,7 +642,7 @@ function initVectorSimulator() {
     },
     security: {
       tag: '768-D Vector (SAST + LangGraph + PatchGate)',
-      profile: `Candidate Profile:\n- Skills: Polyglot SAST (24 Rules: 5 Tree-sitter JS/TS AST, 5 Python ast, 18 regex-only), LangGraph, PatchGate Deterministic Wall, 12 MCP Tools\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Python Backend & Security Systems Engineer`,
+      profile: `Candidate Profile:\n- Skills: Polyglot SAST (24 rules: 6 AST-backed across Python ast & Tree-sitter JS/TS, plus 18 regex-only), LangGraph, PatchGate Deterministic Wall, 12 MCP Tools\n- Latent Vector (768-d): [0.071, 0.245, -0.133, ..., 0.182]\n- Target Level: Python Backend & Security Systems Engineer`,
       latency: 'Recall: 16.4ms (UI Sim) · Cosine Sim: 0.956',
       details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Backend Security & AI Evaluation Engineer</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Developer Security Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Built compliance-checker & PatchGate: 24-rule static scanner, hybrid LanceDB/pgvector policy RAG (RRF k=60), 12 MCP tools, and --network=none sandbox HITL remediation."</div>`
     }
@@ -774,24 +774,24 @@ function initTerminal() {
 
     compliance: () => `
 <div class="term-line"><span class="term-cyan">compliance-checker (ComplianceShield &amp; PatchGate)</span></div>
-<div class="term-line">   • <span class="term-accent">Scanner:</span> 24 rules (5 Tree-sitter JS/JSX/TS/TSX AST, 5 Python ast, plus regex)</div>
+<div class="term-line">   • <span class="term-accent">Scanner:</span> 24 rules (6 AST-backed across Python ast &amp; Tree-sitter JS/TS, plus 18 regex-only)</div>
 <div class="term-line">   • <span class="term-green">Safety Gates:</span> Deterministic Wall (path-jail/LOC/AST/SAST), --network=none sandbox, HMAC HITL, 12 MCP tools</div>
-<div class="term-line">   • <span class="term-accent">Verification:</span> 90 CI gate tests (patchgate-ci.yml), 27 cortex tests verified locally</div>
+<div class="term-line">   • <span class="term-accent">Verification:</span> 117 CI gate tests (patchgate-ci.yml)</div>
 <div class="term-line">   • <span class="term-cyan">GitHub Repository:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
 
     projects: () => `
 <div class="term-line"><span class="term-cyan">1. PatchBench</span> (Deterministic Python LLM Evaluation Harness)</div>
 <div class="term-line">   • Zero-LLM-judge grading with AST anti-cheat and isolated worktree / Docker sandboxes</div>
-<div class="term-line">   • search_replace lifted strict pass@1 from 0/75 to 62/75 (82.7%, p &lt;= 0.000004); 53/53 pytest in CI</div>
+<div class="term-line">   • search_replace lifted strict pass@1 from 0/75 to 62/75 (82.7%, p &lt;= 0.000004); 58/58 pytest in CI</div>
 <div class="term-line">   • Repo: <a href="https://github.com/joelaah/patchbench" target="_blank" class="term-accent">https://github.com/joelaah/patchbench</a></div>
 <br>
 <div class="term-line"><span class="term-cyan">2. compliance-checker</span> (Polyglot SAST &amp; Bounded Remediation)</div>
-<div class="term-line">   • 24 rules (5 Tree-sitter JS/TS AST, 5 Python ast, regex) + bounded LangGraph remediation + 12 MCP tools</div>
+<div class="term-line">   • 24 rules (6 AST-backed across Python ast &amp; Tree-sitter JS/TS, plus 18 regex-only) + bounded LangGraph remediation + 12 MCP tools</div>
 <div class="term-line">   • Repo: <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-accent">https://github.com/joelaah/compliance-checker</a></div>
 <br>
 <div class="term-line"><span class="term-cyan">3. PulseFit AI</span> (Two-Stage RAG API &amp; Flutter Client)</div>
 <div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), gemini-3.5-flash-lite, Supabase RLS</div>
-<div class="term-line">   • Tests: 108/108 RAG pytest · 199 passed, 1 skipped Python CI (200 local)</div>
+<div class="term-line">   • Tests: 112/112 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>`,
 
     arcade: () => `<div class="term-line">Systems Lab has been archived. See <a href="projects.html" class="term-accent">projects.html</a>.</div>`,
@@ -806,9 +806,9 @@ function initTerminal() {
 <div class="term-line"><span class="term-cyan">Data &amp; Security:</span> PostgreSQL RLS, HMAC-SHA256, X25519 + AES-256-GCM, git worktrees</div>`,
 
     metrics: () => `
-<div class="term-line"><span class="term-green">PatchBench:</span> 53/53 pytest in CI · 25/25 oracle checks · pass@1 0/75 → 62/75 (search_replace)</div>
-<div class="term-line"><span class="term-green">compliance-checker:</span> 90 CI gate tests · 59 AST/wall tests · 27 cortex tests · 118 offline collected</div>
-<div class="term-line"><span class="term-green">PulseFit AI:</span> 108/108 RAG pytest · 199 passed, 1 skipped Python CI (200 local)</div>`,
+<div class="term-line"><span class="term-green">PatchBench:</span> 58/58 pytest in CI · 25/25 oracle checks · pass@1 0/75 → 62/75 (search_replace)</div>
+<div class="term-line"><span class="term-green">compliance-checker:</span> 117 CI gate tests · 118 offline collected</div>
+<div class="term-line"><span class="term-green">PulseFit AI:</span> 112/112 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>`,
 
     whoami: () => `
 <div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Python backend engineer based in India (GMT+5:30).</div>
