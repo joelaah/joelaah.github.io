@@ -5,7 +5,7 @@ Static portfolio and resume site for Joel Lalruatkima, deployed via GitHub Pages
 ## File Layout
 
 - `index.html`, `projects.html`, `resume.html` — main landing page, project index, and printable resume.
-- `project-compliance-checker.html`, `project-pulsefit.html` — project case-study pages.
+- `project-patchbench.html`, `project-compliance-checker.html`, `project-pulsefit.html` — project case-study pages.
 - `style.css`, `app.js`, `favicon.svg` — styling, interactive CLI/simulators, and icon.
 - `robots.txt`, `sitemap.xml`, `assets/` — SEO metadata and static media.
 

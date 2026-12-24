@@ -274,7 +274,7 @@
     <section>
       <h2>Summary</h2>
       <p class="summary-text">
-        Python backend engineer building deterministic AI evaluation harnesses, Tree-sitter static analysis tooling, bounded remediation agents (LangGraph, MCP), and RAG APIs (FastAPI, Qdrant, <code>pgvector</code>). Test suites pass across <code>patchbench</code> (58/58 CI), <code>compliance-checker</code> (117 CI gate tests), <code>fitness-rag-api</code> (112/112 CI), and <code>fitness_app</code> (199 passed / 1 skipped Python CI, 678/678 Dart CI).
+        Python backend engineer building deterministic AI evaluation harnesses, Tree-sitter static analysis tooling, bounded remediation agents (LangGraph, MCP), and RAG APIs (FastAPI, Qdrant, <code>pgvector</code>). Test suites pass across <code>patchbench</code> (58/58 CI), <code>compliance-checker</code> (119 CI gate tests), <code>fitness-rag-api</code> (117/117 CI), and <code>fitness_app</code> (199 passed / 1 skipped Python CI, 678/678 Dart CI).
       </p>
     </section>
 
@@ -299,7 +299,7 @@
       <h2>Open-Source Contributions</h2>
       <ul class="project-bullets">
         <li><strong>Merged — <a href="https://github.com/AutomatosAI/automatos-ai/pull/1901" target="_blank">AutomatosAI/automatos-ai#1901</a></strong> <em>(Python)</em> — Re-raised <code>HTTPException</code> in credential endpoints (#1059).</li>
-        <li><strong>Open (approved by maintainer) — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> — Allowed background update checks on working VPN-only networks (#3645).</li>
+        <li><strong>Open (1 contributor approval) — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> — Allowed background update checks on working VPN-only networks (#3645).</li>
         <li><strong>Open — <a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser.</li>
       </ul>
     </section>
@@ -337,7 +337,7 @@
         </div>
         <ul class="project-bullets">
           <li>Built a 24-rule static security scanner (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only rules) paired with a Corrective Policy RAG pipeline using hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>).</li>
-          <li>Engineered <em>PatchGate</em>, a bounded LangGraph remediation agent behind a Deterministic Wall (path-jail, test-tampering block, <code>&lt;= 3</code> files / <code>&lt;= 120</code> LOC cap, <code>ast.parse()</code>, SAST re-scan), <code>--network=none</code> sandbox <code>pytest</code>, 12 typed MCP tools, and HMAC-SHA256 HITL PR gating (<strong>117 CI gate tests passing</strong> in <code>patchgate-ci.yml</code>; 118 offline collected).</li>
+          <li>Engineered <em>PatchGate</em>, a bounded LangGraph remediation agent behind a Deterministic Wall (path-jail, test-tampering block, <code>&lt;= 3</code> files / <code>&lt;= 120</code> LOC cap, <code>ast.parse()</code>, SAST re-scan), <code>--network=none</code> sandbox <code>pytest</code>, 12 typed MCP tools, and HMAC-SHA256 HITL PR gating (<strong>119 CI gate tests passing</strong> in <code>patchgate-ci.yml</code>; 120 offline collected).</li>
         </ul>
       </div>
 
@@ -354,7 +354,7 @@
           <a href="https://joelaah.github.io/project-pulsefit.html" target="_blank">Case Study</a>
         </div>
         <ul class="project-bullets">
-          <li>Architected a FastAPI service pairing deterministic pre-prompt sports math (<code>fitness_math.py</code>) with two-stage retrieval (Qdrant HNSW top-25 + Cohere <code>rerank-v3.5</code> top-3 + <code>gemini-3.5-flash-lite</code>) and a 4-tier schema-drift/fallback cascade (<strong>112/112 RAG pytest passing in CI</strong>).</li>
+          <li>Architected a FastAPI service pairing deterministic pre-prompt sports math (<code>fitness_math.py</code>) with two-stage retrieval (Qdrant HNSW top-25 + Cohere <code>rerank-v3.5</code> top-3 + <code>gemini-3.5-flash-lite</code>) and a 4-tier schema-drift/fallback cascade (<strong>117/117 RAG pytest passing in CI</strong>).</li>
           <li>Shipped an offline-first Flutter client with X25519 + AES-256-GCM chat encryption (static keys; no forward secrecy), sandbox split-payment flows, and Supabase PostgreSQL RLS (11 tables, 39 policies), verified by <strong>678/678 Dart CI tests</strong> and <strong>199 passed / 1 skipped Python CI tests</strong> (200 locally); local mock Locust load test hit 676.17 RPS at 500 users against <code>mock_supabase_server.py</code>.</li>
         </ul>
       </div>

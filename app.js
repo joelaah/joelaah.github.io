@@ -630,7 +630,7 @@ function initVectorSimulator() {
   const vectorScenarios = {
     ai_eng: {
       tag: '768-D Vector (Qdrant + FastEmbed)',
-      profile: `Candidate Profile:\n- Skills: Vector Search (HNSW, Cosine), Grounded RAG, FastAPI, Python 3.12, Qdrant Cloud\n- Latent Vector (768-d): [-0.042, 0.189, 0.084, ..., -0.112]\n- Target Level: Staff / Lead AI Systems Engineer`,
+      profile: `Candidate Profile:\n- Skills: Vector Search (HNSW, Cosine), Grounded RAG, FastAPI, Python 3.12, Qdrant Cloud\n- Latent Vector (768-d): [-0.042, 0.189, 0.084, ..., -0.112]\n- Target Level: Backend & AI Evaluation Engineer`,
       latency: 'Recall: 14.8ms · Cosine Sim: 0.942',
       details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Staff AI Infrastructure Engineer (Vector Systems)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Enterprise AI Search Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Engineered two-stage RAG decoupling deterministic Python sports math from Qdrant Cosine HNSW (Top-25) and Cohere rerank-v3.5 (Top-3) retrieval."</div>`
     },
@@ -776,7 +776,7 @@ function initTerminal() {
 <div class="term-line"><span class="term-cyan">compliance-checker (ComplianceShield &amp; PatchGate)</span></div>
 <div class="term-line">   • <span class="term-accent">Scanner:</span> 24 rules (6 AST-backed across Python ast &amp; Tree-sitter JS/TS, plus 18 regex-only)</div>
 <div class="term-line">   • <span class="term-green">Safety Gates:</span> Deterministic Wall (path-jail/LOC/AST/SAST), --network=none sandbox, HMAC HITL, 12 MCP tools</div>
-<div class="term-line">   • <span class="term-accent">Verification:</span> 117 CI gate tests (patchgate-ci.yml)</div>
+<div class="term-line">   • <span class="term-accent">Verification:</span> 119 CI gate tests (patchgate-ci.yml)</div>
 <div class="term-line">   • <span class="term-cyan">GitHub Repository:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
 
     projects: () => `
@@ -791,7 +791,7 @@ function initTerminal() {
 <br>
 <div class="term-line"><span class="term-cyan">3. PulseFit AI</span> (Two-Stage RAG API &amp; Flutter Client)</div>
 <div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), gemini-3.5-flash-lite, Supabase RLS</div>
-<div class="term-line">   • Tests: 112/112 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>
+<div class="term-line">   • Tests: 117/117 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>
 <div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>`,
 
     arcade: () => `<div class="term-line">Systems Lab has been archived. See <a href="projects.html" class="term-accent">projects.html</a>.</div>`,
@@ -807,8 +807,8 @@ function initTerminal() {
 
     metrics: () => `
 <div class="term-line"><span class="term-green">PatchBench:</span> 58/58 pytest in CI · 25/25 oracle checks · pass@1 0/75 → 62/75 (search_replace)</div>
-<div class="term-line"><span class="term-green">compliance-checker:</span> 117 CI gate tests · 118 offline collected</div>
-<div class="term-line"><span class="term-green">PulseFit AI:</span> 112/112 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>`,
+<div class="term-line"><span class="term-green">compliance-checker:</span> 119 CI gate tests · 120 offline collected</div>
+<div class="term-line"><span class="term-green">PulseFit AI:</span> 117/117 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>`,
 
     whoami: () => `
 <div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Python backend engineer based in India (GMT+5:30).</div>

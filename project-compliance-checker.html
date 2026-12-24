@@ -130,7 +130,7 @@
         <div class="spec-card spotlight-card">
           <span class="spec-label">MCP &amp; Verification</span>
           <span class="spec-val">12 MCP Tools</span>
-          <span class="spec-desc">117 CI gate tests · 118 offline collected</span>
+          <span class="spec-desc">119 CI gate tests · 120 offline collected</span>
         </div>
       </section>
 
@@ -247,10 +247,10 @@
         <div class="content-block">
           <h2>4. Implementation Summary</h2>
           <ul class="features-checklist">
-            <li><strong>Web &amp; Dashboard Surfaces:</strong> React/Vite showcase (<code>web/</code>) and Flutter WASM dashboard (<code>dashboard/</code>) alongside the legacy root static UI.</li>
+            <li><strong>Web Surface:</strong> React/Vite showcase (<code>web/</code>) deployed to GitHub Pages.</li>
             <li><strong>4-Tier LLM Cascade &amp; FastAPI HITL Server:</strong> Routes remediation across Groq/Gemini fast JSON synthesis, reasoning escalation, schema-drift tolerant templates, and fail-closed escalation with pause/resume REST endpoints.</li>
             <li><strong>12 Typed MCP Tools:</strong> Exposes ComplianceShield auditing tools plus 6 Pydantic v2 PatchGate tools (<code>ast_slice_context</code>, <code>policy_rag_search</code>, <code>sast_scan_diff</code>, <code>sandbox_run_pytest</code>, <code>git_apply_and_diff</code>, <code>github_create_pr</code>).</li>
-            <li><strong>Verified Test Suite:</strong> <strong>90</strong> tests passing in <code>patchgate-ci.yml</code> (74 unit + 15 trajectory + 1 schema), <strong>59</strong> local AST/wall tests passing, <strong>27</strong> local cortex tests passing (118 offline tests collected).</li>
+            <li><strong>Verified Test Suite:</strong> <strong>119</strong> tests passing in <code>patchgate-ci.yml</code> (76 unit + 27 cortex + 15 trajectory + 1 schema); 120 offline tests collected.</li>
           </ul>
         </div>
 
