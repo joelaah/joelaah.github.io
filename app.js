@@ -632,13 +632,13 @@ function initVectorSimulator() {
       tag: '768-D Vector (Qdrant + FastEmbed)',
       profile: `Candidate Profile:\n- Skills: Vector Search (HNSW, Cosine), Grounded RAG, FastAPI, Python 3.12, Qdrant Cloud\n- Latent Vector (768-d): [-0.042, 0.189, 0.084, ..., -0.112]\n- Target Level: Backend & AI Evaluation Engineer`,
       latency: 'Recall: 14.8ms · Cosine Sim: 0.942',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Staff AI Infrastructure Engineer (Vector Systems)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Enterprise AI Search Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Engineered two-stage RAG decoupling deterministic Python sports math from Qdrant Cosine HNSW (Top-25) and Cohere rerank-v3.5 (Top-3) retrieval."</div>`
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> AI Evaluation Engineer (Vector Systems)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Enterprise AI Search Platform</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Engineered two-stage RAG decoupling deterministic Python sports math from Qdrant Cosine HNSW (Top-25) and Cohere rerank-v3.5 (Top-3) retrieval."</div>`
     },
     backend: {
       tag: '768-D Vector (Supabase pgvector)',
-      profile: `Candidate Profile:\n- Skills: Distributed Microservices, FastAPI, Pydantic v2 Rust Core, PostgreSQL MVCC, Docker\n- Latent Vector (768-d): [0.128, -0.056, 0.211, ..., 0.049]\n- Target Level: Senior Backend Systems Engineer`,
+      profile: `Candidate Profile:\n- Skills: Distributed Microservices, FastAPI, Pydantic v2 Rust Core, PostgreSQL MVCC, Docker\n- Latent Vector (768-d): [0.128, -0.056, 0.211, ..., 0.049]\n- Target Level: Python Backend Engineer`,
       latency: 'Recall: 12.1ms (UI Sim) · Cosine Sim: 0.918',
-      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Senior Systems Engineer (High-Throughput ASGI)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Cloud Payments Infrastructure</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Built FastAPI microservices with Pydantic v2 schema validation, SSRF validation, idempotent split payments, and RLS-enforced Postgres."</div>`
+      details: `<div style="margin-bottom:8px;"><strong style="color:#38bdf8;">Matched Role:</strong> Full-Stack & Systems Engineer (ASGI)</div><div style="margin-bottom:8px;"><strong style="color:#34d399;">Company:</strong> Cloud Payments Infrastructure</div><div style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:8px 10px; border-radius:6px; font-family:var(--mono); font-size:0.76rem; color:#bae6fd;">Groq / Gemini Pitch: "Built FastAPI microservices with Pydantic v2 schema validation, SSRF validation, idempotent split payments, and RLS-enforced Postgres."</div>`
     },
     security: {
       tag: '768-D Vector (SAST + LangGraph + PatchGate)',
@@ -884,11 +884,11 @@ function initTerminal() {
 
 <span class="term-cyan">{</span>
   <span class="term-accent">"status"</span>: <span class="term-green">"success"</span>,
-  <span class="term-accent">"target_role"</span>: <span class="term-green">"Senior AI Systems Engineer"</span>,
+  <span class="term-accent">"target_role"</span>: <span class="term-green">"Backend & AI Evaluation Engineer"</span>,
   <span class="term-accent">"dimensions"</span>: <span class="term-purple">768</span>,
   <span class="term-accent">"cosine_similarity"</span>: <span class="term-purple">0.984</span>,
   <span class="term-accent">"cross_encoder_score"</span>: <span class="term-purple">0.992</span>,
-  <span class="term-accent">"hallucination_risk"</span>: <span class="term-purple">0.0%</span>
+  <span class="term-accent">"schema_validated"</span>: <span class="term-purple">true</span>
 <span class="term-cyan">}</span>`;
       body.appendChild(output);
       body.scrollTop = body.scrollHeight;
