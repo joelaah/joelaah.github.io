@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima</title>
-  <meta name="description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <title>compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima</title>
+  <meta name="description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <link rel="canonical" href="https://joelaah.github.io/project-compliance-checker.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-compliance-checker.html">
-  <meta property="og:title" content="ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima">
-  <meta property="og:description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta property="og:title" content="compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima">
+  <meta property="og:description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ComplianceShield &amp; PatchGate — System Architecture Case Study | Joel Lalruatkima">
-  <meta name="twitter:description" content="Technical deep-dive on ComplianceShield &amp; PatchGate: 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta name="twitter:title" content="compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima">
+  <meta name="twitter:description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -66,7 +66,8 @@
         <ul class="mobile-links">
           <li><a href="index.html" class="mobile-link">Home</a></li>
           <li><a href="projects.html" class="mobile-link">All Projects &amp; Case Studies</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link highlight">ComplianceShield &amp; PatchGate (Current)</a></li>
+          <li><a href="project-patchbench.html" class="mobile-link">PatchBench</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link highlight">compliance-checker (PatchGate engine) (Current)</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
@@ -93,7 +94,7 @@
           <span class="badge badge-accent">Bounded LangGraph</span>
           <span class="badge badge-cyan">12 MCP Tools · HMAC HITL</span>
         </div>
-        <h1 class="project-detail-title">ComplianceShield &amp; PatchGate</h1>
+        <h1 class="project-detail-title">compliance-checker (PatchGate engine)</h1>
         <p class="project-detail-tagline">
           Static security scanning (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with <strong>PatchGate</strong> — a bounded LangGraph remediation agent enforcing isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, and HMAC-SHA256 HITL approvals.
         </p>
@@ -107,7 +108,7 @@
 
       <!-- Featured Visual Preview -->
       <div class="project-hero-media spotlight-card">
-        <img src="assets/compliance_preview.svg" alt="ComplianceShield &amp; PatchGate Architecture" class="detail-hero-img" />
+        <img src="assets/compliance_preview.svg" alt="compliance-checker (PatchGate engine) Architecture" class="detail-hero-img" />
       </div>
 
       <!-- Core Specs Bento Strip -->
@@ -143,7 +144,7 @@
             Static scanners flood teams with findings while unconstrained coding agents introduce regressions, silent test tampering, or credential leaks when left to edit repositories unchecked. Relying on unverified single-shot LLM diffs breaks determinism and creates unacceptable merge risk.
           </p>
           <p>
-            <strong>ComplianceShield &amp; PatchGate</strong> pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
+            <strong>compliance-checker (PatchGate engine)</strong> pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
           </p>
         </div>
 
@@ -197,7 +198,7 @@
               <strong>Bounded PatchGate &amp; Deterministic Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
             </li>
             <li>
-              <strong><code>--network=none</code> Sandbox, 4-Tier Cascade &amp; HMAC HITL Gate:</strong> Executes <code>pytest</code> inside an unprivileged container (<code>--network=none</code>, <code>--cap-drop=ALL</code>) or scrubbed subprocess checking 0 pass-to-pass regressions, halts at <code>interrupt()</code> (<code>status="awaiting_hitl"</code>), and requires a server-minted HMAC-SHA256 <code>approval_token</code> across <strong>12 total MCP tools</strong> (6 ComplianceShield + 6 Pydantic-typed PatchGate tools).
+              <strong><code>--network=none</code> Sandbox, 4-Tier Cascade &amp; HMAC HITL Gate:</strong> Executes <code>pytest</code> inside an unprivileged container (<code>--network=none</code>, <code>--cap-drop=ALL</code>) or scrubbed subprocess checking 0 pass-to-pass regressions, halts at <code>interrupt()</code> (<code>status="awaiting_hitl"</code>), and requires a server-minted HMAC-SHA256 <code>approval_token</code> across <strong>12 total MCP tools</strong> (6 compliance + 6 Pydantic-typed PatchGate tools).
             </li>
           </ol>
         </div>
@@ -237,7 +238,7 @@
                 </div>
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                   <span style="font-size: 0.78rem; color: var(--text-3);">Illustrative UI simulation</span>
-                  <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">Launch ComplianceShield ↗</a>
+                  <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">Launch compliance-checker ↗</a>
                 </div>
               </div>
             </div>
@@ -249,7 +250,7 @@
           <ul class="features-checklist">
             <li><strong>Web Surface:</strong> React/Vite showcase (<code>web/</code>) deployed to GitHub Pages.</li>
             <li><strong>4-Tier LLM Cascade &amp; FastAPI HITL Server:</strong> Routes remediation across Groq/Gemini fast JSON synthesis, reasoning escalation, schema-drift tolerant templates, and fail-closed escalation with pause/resume REST endpoints.</li>
-            <li><strong>12 Typed MCP Tools:</strong> Exposes ComplianceShield auditing tools plus 6 Pydantic v2 PatchGate tools (<code>ast_slice_context</code>, <code>policy_rag_search</code>, <code>sast_scan_diff</code>, <code>sandbox_run_pytest</code>, <code>git_apply_and_diff</code>, <code>github_create_pr</code>).</li>
+            <li><strong>12 Typed MCP Tools:</strong> Exposes compliance auditing tools plus 6 Pydantic v2 PatchGate tools (<code>ast_slice_context</code>, <code>policy_rag_search</code>, <code>sast_scan_diff</code>, <code>sandbox_run_pytest</code>, <code>git_apply_and_diff</code>, <code>github_create_pr</code>).</li>
             <li><strong>Verified Test Suite:</strong> <strong>119</strong> tests passing in <code>patchgate-ci.yml</code> (76 unit + 27 cortex + 15 trajectory + 1 schema); 120 offline tests collected.</li>
           </ul>
         </div>
@@ -261,7 +262,7 @@
               <p>Inspect PatchGate remediation runs and AST/regex SAST scanning live.</p>
             </div>
             <div class="next-banner-actions">
-              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch ComplianceShield &amp; PatchGate ↗</a>
+              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch compliance-checker (PatchGate engine) ↗</a>
               <a href="project-pulsefit.html" class="btn btn-outline">Next: PulseFit AI Deep-Dive →</a>
             </div>
           </div>
@@ -277,11 +278,12 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
-        <a href="project-compliance-checker.html">ComplianceShield &amp; PatchGate</a>
+        <a href="project-patchbench.html">PatchBench</a>
+        <a href="project-compliance-checker.html">compliance-checker (PatchGate engine)</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>
-      <p class="footer-copy">&copy; 2026 Joel Lalruatkima · Full-Stack &amp; AI Systems Engineer</p>
+      <p class="footer-copy">&copy; 2026 Joel Lalruatkima · Python Backend &amp; AI Evaluation Engineer</p>
     </div>
   </footer>
 
@@ -347,11 +349,6 @@
       </div>
     </div>
   </div>
-
-  <button class="floating-cli-pill" id="floating-cli" title="Launch Interactive Developer CLI">
-    <span class="cli-icon">>_</span>
-    <span class="cli-label">CLI</span>
-  </button>
 
   <script src="app.js"></script>
 </body>
