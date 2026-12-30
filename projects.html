@@ -66,7 +66,7 @@
           <li><a href="index.html" class="mobile-link">Home</a></li>
           <li><a href="projects.html" class="mobile-link highlight">All Projects</a></li>
           <li><a href="project-patchbench.html" class="mobile-link">PatchBench</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link">compliance-checker (PatchGate engine)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link">PatchGate</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
@@ -137,10 +137,10 @@
           </div>
         </article>
 
-        <!-- Project 1: compliance-checker (PatchGate engine) -->
+        <!-- Project 1: PatchGate (compliance-checker) -->
         <article class="proj-gallery-card spotlight-card">
           <div class="proj-gallery-media">
-            <img src="assets/compliance_preview.svg" alt="compliance-checker (PatchGate engine) Preview" class="gallery-img" />
+            <img src="assets/compliance_preview.svg" alt="PatchGate (compliance-checker) Preview" class="gallery-img" />
             <div class="gallery-badge-overlay">
               <span class="badge badge-security">SAST &amp; PatchGate</span>
               <span class="badge badge-green">Live Web App</span>
@@ -148,8 +148,8 @@
           </div>
           <div class="proj-gallery-content">
             <div class="proj-gallery-header">
-              <h2 class="gallery-title">compliance-checker (PatchGate engine)</h2>
-              <p class="gallery-tagline">Polyglot SAST, Corrective Policy RAG &amp; Bounded LangGraph Remediation Engine</p>
+              <h2 class="gallery-title">PatchGate</h2>
+              <p class="gallery-tagline">Polyglot SAST, Corrective Policy RAG &amp; Bounded Remediation (<code>compliance-checker</code> repo)</p>
             </div>
             <p class="gallery-desc">
               Pairs a 24-rule static security scanner (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) and Corrective Policy RAG (LanceDB + Supabase <code>pgvector</code> RRF, <code>k=60</code>) with <strong>PatchGate</strong> — a bounded LangGraph remediation agent behind isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, 12 MCP tools, and HMAC-SHA256 HITL PR gating.
@@ -181,7 +181,7 @@
           <div class="proj-gallery-content">
             <div class="proj-gallery-header">
               <h2 class="gallery-title">PulseFit AI</h2>
-              <p class="gallery-tagline">Two-Stage RAG Fitness Copilot &amp; Deterministic Intelligence Engine</p>
+              <p class="gallery-tagline">Two-Stage RAG Backend (<code>fitness-rag-api</code>) &amp; Flutter Client (<code>fitness_app</code>)</p>
             </div>
             <p class="gallery-desc">
               A two-stage RAG application pairing deterministic Python sports math (<code>fitness_math.py</code>) with Qdrant Cloud Cosine HNSW (768-dim <code>gemini-embedding-2</code>, Top-25), Cohere <code>rerank-v3.5</code> (Top-3), <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>), and a Flutter client (<code>Provider</code> + <code>flutter_bloc</code>, <code>SharedPreferences</code>).
@@ -250,8 +250,8 @@
       </div>
       <div class="terminal-body" id="term-body">
         <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
-          <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
+          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
+          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
         </div>
       </div>
       <div class="terminal-input-row">
@@ -268,7 +268,7 @@
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="project-patchbench.html">PatchBench</a>
-        <a href="project-compliance-checker.html">compliance-checker (PatchGate engine)</a>
+        <a href="project-compliance-checker.html">PatchGate</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>

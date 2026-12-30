@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima</title>
-  <meta name="description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <title>PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima</title>
+  <meta name="description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <link rel="canonical" href="https://joelaah.github.io/project-compliance-checker.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-compliance-checker.html">
-  <meta property="og:title" content="compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima">
-  <meta property="og:description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta property="og:title" content="PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima">
+  <meta property="og:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="compliance-checker (PatchGate engine) — System Architecture Case Study | Joel Lalruatkima">
-  <meta name="twitter:description" content="Technical deep-dive on compliance-checker (PatchGate engine): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded PatchGate LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta name="twitter:title" content="PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima">
+  <meta name="twitter:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -67,7 +67,7 @@
           <li><a href="index.html" class="mobile-link">Home</a></li>
           <li><a href="projects.html" class="mobile-link">All Projects &amp; Case Studies</a></li>
           <li><a href="project-patchbench.html" class="mobile-link">PatchBench</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link highlight">compliance-checker (PatchGate engine) (Current)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link highlight">PatchGate (Current)</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
@@ -94,9 +94,9 @@
           <span class="badge badge-accent">Bounded LangGraph</span>
           <span class="badge badge-cyan">12 MCP Tools · HMAC HITL</span>
         </div>
-        <h1 class="project-detail-title">compliance-checker (PatchGate engine)</h1>
+        <h1 class="project-detail-title">PatchGate</h1>
         <p class="project-detail-tagline">
-          Static security scanning (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with <strong>PatchGate</strong> — a bounded LangGraph remediation agent enforcing isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, and HMAC-SHA256 HITL approvals.
+          <code>compliance-checker</code> repo — Static security scanning (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with a bounded LangGraph remediation agent enforcing isolated git worktrees, blast-radius caps, <code>--network=none</code> sandbox verification, and HMAC-SHA256 HITL approvals.
         </p>
 
         <div class="project-detail-actions">
@@ -108,7 +108,7 @@
 
       <!-- Featured Visual Preview -->
       <div class="project-hero-media spotlight-card">
-        <img src="assets/compliance_preview.svg" alt="compliance-checker (PatchGate engine) Architecture" class="detail-hero-img" />
+        <img src="assets/compliance_preview.svg" alt="PatchGate (compliance-checker) Architecture" class="detail-hero-img" />
       </div>
 
       <!-- Core Specs Bento Strip -->
@@ -144,7 +144,7 @@
             Static scanners flood teams with findings while unconstrained coding agents introduce regressions, silent test tampering, or credential leaks when left to edit repositories unchecked. Relying on unverified single-shot LLM diffs breaks determinism and creates unacceptable merge risk.
           </p>
           <p>
-            <strong>compliance-checker (PatchGate engine)</strong> pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with <strong>PatchGate</strong>: a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
+            <strong>PatchGate</strong> (<code>compliance-checker</code> repo) pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
           </p>
         </div>
 
@@ -262,7 +262,7 @@
               <p>Inspect PatchGate remediation runs and AST/regex SAST scanning live.</p>
             </div>
             <div class="next-banner-actions">
-              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch compliance-checker (PatchGate engine) ↗</a>
+              <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-primary">Launch PatchGate Showcase ↗</a>
               <a href="project-pulsefit.html" class="btn btn-outline">Next: PulseFit AI Deep-Dive →</a>
             </div>
           </div>
@@ -279,7 +279,7 @@
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="project-patchbench.html">PatchBench</a>
-        <a href="project-compliance-checker.html">compliance-checker (PatchGate engine)</a>
+        <a href="project-compliance-checker.html">PatchGate</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>
@@ -339,8 +339,8 @@
       </div>
       <div class="terminal-body" id="term-body">
         <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
-          <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
+          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
+          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
         </div>
       </div>
       <div class="terminal-input-row">

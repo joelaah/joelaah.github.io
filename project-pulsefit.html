@@ -67,7 +67,7 @@
           <li><a href="index.html" class="mobile-link">Home</a></li>
           <li><a href="projects.html" class="mobile-link">All Projects &amp; Case Studies</a></li>
           <li><a href="project-patchbench.html" class="mobile-link">PatchBench</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link">compliance-checker (PatchGate engine)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link">PatchGate</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link highlight">PulseFit AI (Current)</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
@@ -125,14 +125,14 @@
           <span class="spec-desc">Tonnage, 1RM, BMR/TDEE &amp; Shannon balance computed in <code>fitness_math.py</code></span>
         </div>
         <div class="spec-card spotlight-card">
-          <span class="spec-label">Verified Tests (CI + Local)</span>
-          <span class="spec-val">678 / 678 Dart CI</span>
-          <span class="spec-desc">Plus 117/117 RAG pytest CI &amp; 199 passed (1 skipped) Python CI tests</span>
+          <span class="spec-label">Backend Tests (CI)</span>
+          <span class="spec-val">117 Pytest CI</span>
+          <span class="spec-desc"><code>fitness-rag-api</code> mocked suite; client counts in <a href="https://github.com/joelaah/fitness_app#verification" target="_blank"><code>fitness_app</code> README</a></span>
         </div>
         <div class="spec-card spotlight-card">
           <span class="spec-label">Locust Load (Local Mock)</span>
           <span class="spec-val">676.17 req/s</span>
-          <span class="spec-desc">20,002 reqs (310ms p95, 0.04% err) against <code>mock_supabase_server.py</code></span>
+          <span class="spec-desc">Historical 20,002-req mock run (<code>310ms</code> p95); see <code>staging/locust/locustfile.py</code> caveats</span>
         </div>
       </section>
 
@@ -263,7 +263,7 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
           <div class="next-banner-inner">
             <div>
               <h3>Explore Next Production System</h3>
-              <p>Review compliance-checker (PatchGate engine): 24 rules (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) with bounded LangGraph remediation.</p>
+              <p>Review PatchGate (<code>compliance-checker</code> repo): 24 rules (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) with bounded LangGraph remediation.</p>
             </div>
             <div class="next-banner-actions">
               <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="btn btn-primary">Launch PulseFit AI ↗</a>
@@ -283,7 +283,7 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="project-patchbench.html">PatchBench</a>
-        <a href="project-compliance-checker.html">compliance-checker (PatchGate engine)</a>
+        <a href="project-compliance-checker.html">PatchGate</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>
@@ -343,8 +343,8 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
       </div>
       <div class="terminal-body" id="term-body">
         <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
-          <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
+          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
+          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
         </div>
       </div>
       <div class="terminal-input-row">

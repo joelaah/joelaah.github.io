@@ -762,37 +762,48 @@ function initTerminal() {
 
   const commands = {
     help: () => `
-<div class="term-line"><span class="term-cyan">Available System Commands:</span></div>
-<div class="term-line">  <span class="term-accent">projects</span>    — List flagship projects (PatchBench, compliance-checker, PulseFit AI)</div>
-<div class="term-line">  <span class="term-accent">compliance</span>  — Inspect compliance-checker AST scanner &amp; PatchGate remediation</div>
-<div class="term-line">  <span class="term-accent">skills</span>      — Inspect engineering stack</div>
-<div class="term-line">  <span class="term-accent">metrics</span>     — View verified test &amp; benchmark counts</div>
-<div class="term-line">  <span class="term-accent">contact</span>     — Direct email and GitHub links</div>
-<div class="term-line">  <span class="term-accent">whoami</span>      — View summary</div>
-<div class="term-line">  <span class="term-accent">clear</span>       — Wipe the terminal screen buffer</div>
-<div class="term-line">  <span class="term-accent">exit</span>        — Close this terminal window</div>`,
+<div class="term-line"><span class="term-cyan">Available Commands:</span></div>
+<div class="term-line">  <span class="term-accent">patchbench</span>   — Deterministic Python LLM eval harness (0/75 → 62/75 strict pass@1)</div>
+<div class="term-line">  <span class="term-accent">patchgate</span>    — Polyglot SAST &amp; bounded LangGraph remediation (compliance-checker)</div>
+<div class="term-line">  <span class="term-accent">pulsefit-api</span> — Two-stage RAG FastAPI backend (fitness-rag-api)</div>
+<div class="term-line">  <span class="term-accent">projects</span>     — List all flagship projects</div>
+<div class="term-line">  <span class="term-accent">skills</span>       — Inspect engineering stack</div>
+<div class="term-line">  <span class="term-accent">metrics</span>      — View headline CI metrics</div>
+<div class="term-line">  <span class="term-accent">contact</span>      — Direct email and GitHub links</div>
+<div class="term-line">  <span class="term-accent">whoami</span>       — View summary</div>
+<div class="term-line">  <span class="term-accent">clear</span>        — Wipe terminal output</div>
+<div class="term-line">  <span class="term-accent">exit</span>         — Close terminal window</div>`,
 
-    compliance: () => `
-<div class="term-line"><span class="term-cyan">compliance-checker (ComplianceShield &amp; PatchGate)</span></div>
+    patchbench: () => `
+<div class="term-line"><span class="term-cyan">PatchBench</span> (Deterministic Python LLM Evaluation Harness)</div>
+<div class="term-line">   • <span class="term-accent">Result:</span> search_replace lifted strict pass@1 from 0/75 to 62/75 (82.7%, b=0, p &lt;= 0.000004)</div>
+<div class="term-line">   • <span class="term-green">CI Gate:</span> 58/58 pytest · 25/25 oracle checks</div>
+<div class="term-line">   • <span class="term-cyan">Repo:</span> <a href="https://github.com/joelaah/patchbench" target="_blank" class="term-cyan">https://github.com/joelaah/patchbench</a></div>`,
+
+    patchgate: () => `
+<div class="term-line"><span class="term-cyan">PatchGate (compliance-checker)</span></div>
 <div class="term-line">   • <span class="term-accent">Scanner:</span> 24 rules (6 AST-backed across Python ast &amp; Tree-sitter JS/TS, plus 18 regex-only)</div>
 <div class="term-line">   • <span class="term-green">Safety Gates:</span> Deterministic Wall (path-jail/LOC/AST/SAST), --network=none sandbox, HMAC HITL, 12 MCP tools</div>
-<div class="term-line">   • <span class="term-accent">Verification:</span> 119 CI gate tests (patchgate-ci.yml)</div>
-<div class="term-line">   • <span class="term-cyan">GitHub Repository:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
+<div class="term-line">   • <span class="term-accent">CI Gate:</span> 119 tests passing in patchgate-ci.yml</div>
+<div class="term-line">   • <span class="term-cyan">Repo:</span> <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-cyan">https://github.com/joelaah/compliance-checker</a></div>`,
+
+    compliance: () => commands.patchgate(),
+
+    'pulsefit-api': () => `
+<div class="term-line"><span class="term-cyan">PulseFit AI — fitness-rag-api</span> (paired with fitness_app Flutter client)</div>
+<div class="term-line">   • <span class="term-accent">Stack:</span> FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), gemini-3.5-flash-lite, Supabase RLS</div>
+<div class="term-line">   • <span class="term-green">CI Gate:</span> 117/117 backend pytest passing (full client/server breakdowns in repo READMEs)</div>
+<div class="term-line">   • <span class="term-cyan">Repo:</span> <a href="https://github.com/joelaah/fitness-rag-api" target="_blank" class="term-cyan">https://github.com/joelaah/fitness-rag-api</a></div>`,
 
     projects: () => `
-<div class="term-line"><span class="term-cyan">1. PatchBench</span> (Deterministic Python LLM Evaluation Harness)</div>
-<div class="term-line">   • Zero-LLM-judge grading with AST anti-cheat and isolated worktree / Docker sandboxes</div>
-<div class="term-line">   • search_replace lifted strict pass@1 from 0/75 to 62/75 (82.7%, p &lt;= 0.000004); 58/58 pytest in CI</div>
-<div class="term-line">   • Repo: <a href="https://github.com/joelaah/patchbench" target="_blank" class="term-accent">https://github.com/joelaah/patchbench</a></div>
+<div class="term-line"><span class="term-cyan">1. PatchBench</span> — Deterministic LLM eval harness (0/75 → 62/75 strict pass@1; 58/58 pytest, 25/25 oracle CI)</div>
+<div class="term-line">   • <a href="https://github.com/joelaah/patchbench" target="_blank" class="term-accent">https://github.com/joelaah/patchbench</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">2. compliance-checker</span> (Polyglot SAST &amp; Bounded Remediation)</div>
-<div class="term-line">   • 24 rules (6 AST-backed across Python ast &amp; Tree-sitter JS/TS, plus 18 regex-only) + bounded LangGraph remediation + 12 MCP tools</div>
-<div class="term-line">   • Repo: <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-accent">https://github.com/joelaah/compliance-checker</a></div>
+<div class="term-line"><span class="term-cyan">2. PatchGate (compliance-checker)</span> — 24-rule SAST &amp; bounded LangGraph remediation (119 CI gate tests)</div>
+<div class="term-line">   • <a href="https://github.com/joelaah/compliance-checker" target="_blank" class="term-accent">https://github.com/joelaah/compliance-checker</a></div>
 <br>
-<div class="term-line"><span class="term-cyan">3. PulseFit AI</span> (Two-Stage RAG API &amp; Flutter Client)</div>
-<div class="term-line">   • Stack: FastAPI, Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), gemini-3.5-flash-lite, Supabase RLS</div>
-<div class="term-line">   • Tests: 117/117 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>
-<div class="term-line">   • Live: <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="term-accent">https://joelaah.github.io/fitness_app/</a></div>`,
+<div class="term-line"><span class="term-cyan">3. PulseFit AI</span> — fitness-rag-api backend (117/117 pytest CI) + fitness_app Flutter client</div>
+<div class="term-line">   • <a href="https://github.com/joelaah/fitness-rag-api" target="_blank" class="term-accent">https://github.com/joelaah/fitness-rag-api</a> · <a href="https://github.com/joelaah/fitness_app" target="_blank" class="term-accent">https://github.com/joelaah/fitness_app</a></div>`,
 
     arcade: () => `<div class="term-line">Systems Lab has been archived. See <a href="projects.html" class="term-accent">projects.html</a>.</div>`,
 
@@ -806,9 +817,10 @@ function initTerminal() {
 <div class="term-line"><span class="term-cyan">Data &amp; Security:</span> PostgreSQL RLS, HMAC-SHA256, X25519 + AES-256-GCM, git worktrees</div>`,
 
     metrics: () => `
-<div class="term-line"><span class="term-green">PatchBench:</span> 58/58 pytest in CI · 25/25 oracle checks · pass@1 0/75 → 62/75 (search_replace)</div>
-<div class="term-line"><span class="term-green">compliance-checker:</span> 119 CI gate tests · 120 offline collected</div>
-<div class="term-line"><span class="term-green">PulseFit AI:</span> 117/117 RAG pytest CI · 199 passed, 1 skipped Python CI (200 local)</div>`,
+<div class="term-line"><span class="term-green">PatchBench:</span> 58/58 pytest · 25/25 oracle · pass@1 0/75 → 62/75 (search_replace)</div>
+<div class="term-line"><span class="term-green">PatchGate (compliance-checker):</span> 119 CI gate tests</div>
+<div class="term-line"><span class="term-green">PulseFit AI (fitness-rag-api):</span> 117/117 backend pytest CI</div>
+<div class="term-line"><span class="term-dim">Full suite breakdowns &amp; green run URLs live in each repository README.</span></div>`,
 
     whoami: () => `
 <div class="term-line"><span class="term-accent">Joel Lalruatkima</span> — Python backend engineer based in India (GMT+5:30).</div>

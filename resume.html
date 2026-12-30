@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Joel Lalruatkima — Resume | Python Backend &amp; AI Evaluation Engineer</title>
-  <meta name="description" content="Resume of Joel Lalruatkima — Python Backend &amp; AI Evaluation Engineer. Creator of PatchBench, compliance-checker (PatchGate engine), and PulseFit AI.">
+  <meta name="description" content="Resume of Joel Lalruatkima — Python Backend &amp; AI Evaluation Engineer. Creator of PatchBench, PatchGate (compliance-checker), and PulseFit AI.">
   <link rel="canonical" href="https://joelaah.github.io/resume.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
@@ -274,7 +274,7 @@
     <section>
       <h2>Summary</h2>
       <p class="summary-text">
-        Python backend engineer building deterministic AI evaluation harnesses, Tree-sitter static analysis tooling, bounded remediation agents (LangGraph, MCP), and RAG APIs (FastAPI, Qdrant, <code>pgvector</code>). Test suites pass across <code>patchbench</code> (58/58 CI), <code>compliance-checker</code> (119 CI gate tests), <code>fitness-rag-api</code> (117/117 CI), and <code>fitness_app</code> (199 passed / 1 skipped Python CI, 678/678 Dart CI).
+        Python backend engineer building deterministic AI evaluation harnesses, Tree-sitter static analysis tooling, bounded remediation agents (LangGraph, MCP), and RAG APIs (FastAPI, Qdrant, <code>pgvector</code>). Headline CI suites pass across <code>patchbench</code> (58/58, 25/25 oracle), <code>PatchGate</code> (119 CI gate), and <code>fitness-rag-api</code> (117/117) — full suite logs linked in each repo README.
       </p>
     </section>
 
@@ -298,9 +298,9 @@
     <section>
       <h2>Open-Source Contributions</h2>
       <ul class="project-bullets">
-        <li><strong>Merged — <a href="https://github.com/AutomatosAI/automatos-ai/pull/1901" target="_blank">AutomatosAI/automatos-ai#1901</a></strong> <em>(Python)</em> — Re-raised <code>HTTPException</code> in credential endpoints (#1059).</li>
-        <li><strong>Open (1 contributor approval) — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> — Allowed background update checks on working VPN-only networks (#3645).</li>
-        <li><strong>Open — <a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser (failing Vercel check is an external-fork authorization gate, not a code/test failure).</li>
+        <li><strong>Merged (Dec 11, 2026) — <a href="https://github.com/AutomatosAI/automatos-ai/pull/1901" target="_blank">AutomatosAI/automatos-ai#1901</a></strong> <em>(Python)</em> — Re-raised <code>HTTPException</code> in credential endpoints (#1059).</li>
+        <li><strong>Open (awaiting maintainer review) — <a href="https://github.com/ImranR98/Obtainium/pull/3647" target="_blank">ImranR98/Obtainium#3647</a></strong> <em>(Dart)</em> — Allowed background update checks on working VPN-only networks (#3645; contributor approval from <code>ibrahim-iqbal</code>).</li>
+        <li><strong>Open (review required) — <a href="https://github.com/supabase/evals/pull/620" target="_blank">supabase/evals#620</a></strong> <em>(TypeScript)</em> — Mapped renamed Claude Code <code>Agent</code> calls to <code>'agent_task'</code> in transcript parser.</li>
       </ul>
     </section>
 
@@ -326,7 +326,7 @@
 
       <div class="project-item">
         <div class="project-header">
-          <span class="project-title">compliance-checker (PatchGate engine) — Polyglot SAST, Policy RAG &amp; Bounded Remediation</span>
+          <span class="project-title">PatchGate (<code>compliance-checker</code>) — Polyglot SAST, Policy RAG &amp; Bounded Remediation</span>
           <span class="exp-date">Oct 2026 – Present</span>
         </div>
         <div class="project-meta">
@@ -355,7 +355,7 @@
         </div>
         <ul class="project-bullets">
           <li>Architected a FastAPI service pairing deterministic pre-prompt sports math (<code>fitness_math.py</code>) with two-stage retrieval (Qdrant HNSW top-25 + Cohere <code>rerank-v3.5</code> top-3 + <code>gemini-3.5-flash-lite</code>) and a 4-tier schema-drift/fallback cascade (<strong>117/117 RAG pytest passing in CI</strong>).</li>
-          <li>Shipped an offline-first Flutter client with X25519 + AES-256-GCM chat encryption (static keys; no forward secrecy), sandbox split-payment flows, and Supabase PostgreSQL RLS (11 tables, 39 policies), verified by <strong>678/678 Dart CI tests</strong> and <strong>199 passed / 1 skipped Python CI tests</strong> (200 locally); local mock Locust load test hit 676.17 RPS at 500 users against <code>mock_supabase_server.py</code>.</li>
+          <li>Shipped an offline-first Flutter client (<code>fitness_app</code>) with X25519 + AES-256-GCM chat encryption (static keys; no forward secrecy), sandbox split-payment flows, and Supabase PostgreSQL RLS (11 tables, 39 policies). Full Dart/Python CI test counts live in the <a href="https://github.com/joelaah/fitness_app#verification" target="_blank"><code>fitness_app</code> README</a>; local mock Locust benchmark caveats documented in <code>staging/locust/locustfile.py</code>.</li>
         </ul>
       </div>
 

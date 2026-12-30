@@ -69,7 +69,7 @@
           <li><a href="index.html" class="mobile-link">Home</a></li>
           <li><a href="projects.html" class="mobile-link highlight">All Projects &amp; Case Studies</a></li>
           <li><a href="project-patchbench.html" class="mobile-link">PatchBench</a></li>
-          <li><a href="project-compliance-checker.html" class="mobile-link">compliance-checker (PatchGate engine)</a></li>
+          <li><a href="project-compliance-checker.html" class="mobile-link">PatchGate</a></li>
           <li><a href="project-pulsefit.html" class="mobile-link">PulseFit AI</a></li>
           <li><a href="#stack" class="mobile-link">Tech Stack</a></li>
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
@@ -94,13 +94,13 @@
         </div>
         <h1>Building <span class="accent-gradient">Intelligent Systems</span> with Deterministic Precision.</h1>
         <p class="hero-desc">
-          Python backend engineer focused on deterministic AI evaluation harnesses, static analysis, and reliable backend systems. Flagship work: <strong>PatchBench</strong> (zero-LLM-judge evaluation harness), <strong>compliance-checker</strong> (Tree-sitter AST static analysis and bounded LangGraph remediation), and <strong>PulseFit AI</strong> (two-stage RAG with deterministic validation guardrails).
+          Python backend &amp; AI evaluation engineer focused on evaluation harnesses, RAG pipelines, and static analysis. Flagship case study: <strong>PatchBench</strong> — a zero-LLM-judge harness where <code>search_replace</code> lifted strict <code>pass@1</code> from <strong>0/75 → 62/75</strong> (<code>58/58</code> pytest, <code>25/25</code> oracle tasks in CI). Also built <strong>PatchGate</strong> (<code>compliance-checker</code>) and <strong>PulseFit AI</strong> (<code>fitness_app</code> client + <code>fitness-rag-api</code> backend).
         </p>
 
         <!-- Cohesive, Clean Hero Action Buttons -->
         <div class="hero-btns">
-          <a href="projects.html" class="btn btn-primary">Explore Projects &amp; Case Studies →</a>
-          <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-outline">compliance-checker ↗</a>
+          <a href="project-patchbench.html" class="btn btn-primary">PatchBench Case Study →</a>
+          <a href="projects.html" class="btn btn-outline">All Projects</a>
           <a href="resume.html" target="_blank" class="btn btn-ghost">Resume ↗</a>
         </div>
 
@@ -119,20 +119,20 @@
         <!-- Hero Stats Bento -->
         <div class="hero-stats">
           <div class="hero-stat spotlight-card">
-            <span class="hero-stat-value">Top-25 → 3</span>
-            <span class="hero-stat-label">Two-Stage RAG (768-D)</span>
+            <span class="hero-stat-value">0/75 → 62/75</span>
+            <span class="hero-stat-label">PatchBench Strict pass@1</span>
           </div>
           <div class="hero-stat spotlight-card">
-            <span class="hero-stat-value">Python Math</span>
-            <span class="hero-stat-label">Pre-Prompt Grounding</span>
-          </div>
-          <div class="hero-stat spotlight-card">
-            <span class="hero-stat-value">24 Rules</span>
-            <span class="hero-stat-label">AST &amp; Regex SAST</span>
+            <span class="hero-stat-value">25/25 Oracle</span>
+            <span class="hero-stat-label">Two-Layer Verification</span>
           </div>
           <div class="hero-stat spotlight-card">
             <span class="hero-stat-value">58/58 Pytest</span>
             <span class="hero-stat-label">PatchBench CI</span>
+          </div>
+          <div class="hero-stat spotlight-card">
+            <span class="hero-stat-value">119 Gate</span>
+            <span class="hero-stat-label">PatchGate CI Tests</span>
           </div>
         </div>
       </div>
@@ -268,19 +268,19 @@
           </div>
         </div>
 
-        <!-- Teaser 1: compliance-checker (PatchGate engine) -->
+        <!-- Teaser 1: PatchGate (compliance-checker) -->
         <div class="teaser-card spotlight-card">
           <div class="teaser-media">
-            <img src="assets/compliance_preview.svg" alt="compliance-checker (PatchGate engine) Preview" class="teaser-img" />
+            <img src="assets/compliance_preview.svg" alt="PatchGate (compliance-checker) Preview" class="teaser-img" />
           </div>
           <div class="teaser-body">
             <div class="proj-badge-wrap">
               <span class="badge badge-security">SAST &amp; PatchGate</span>
               <span class="badge badge-green">12 MCP Tools</span>
             </div>
-            <h3 class="teaser-title">compliance-checker (PatchGate engine)</h3>
+            <h3 class="teaser-title">PatchGate</h3>
             <p class="teaser-desc">
-              24-rule static security scanner (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with a bounded LangGraph remediation agent behind isolated git worktrees, <code>--network=none</code> sandbox verification, and HMAC HITL gating.
+              <code>compliance-checker</code> repo — 24-rule static security scanner (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only) paired with a bounded LangGraph remediation agent behind isolated git worktrees, <code>--network=none</code> sandbox verification, and HMAC HITL gating.
             </p>
             <div class="teaser-actions">
               <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">Live App ↗</a>
@@ -301,7 +301,7 @@
             </div>
             <h3 class="teaser-title">PulseFit AI</h3>
             <p class="teaser-desc">
-              Two-stage RAG fitness copilot pairing deterministic Python sports math with Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), and <code>gemini-3.5-flash-lite</code> (678/678 Dart CI, 199 passed / 1 skipped Python CI, 117/117 RAG pytest CI).
+              Two-stage RAG fitness copilot (<code>fitness_app</code> Flutter client + <code>fitness-rag-api</code> FastAPI backend) pairing deterministic Python sports math with Qdrant Cloud HNSW (Top-25), Cohere rerank-v3.5 (Top-3), and <code>gemini-3.5-flash-lite</code> (117 backend pytest CI; see repo READMEs for full CI breakdowns).
             </p>
             <div class="teaser-actions">
               <a href="project-pulsefit.html#sim-tabs" class="btn btn-sm btn-primary">Live RAG Simulator →</a>
@@ -404,8 +404,8 @@
       </div>
       <div class="terminal-body" id="term-body">
         <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Systems CLI [v2.5.0]</span><br>
-          <span class="term-dim">Type 'help', 'projects', or 'compliance'.</span>
+          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
+          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
         </div>
       </div>
       <div class="terminal-input-row">
@@ -422,7 +422,7 @@
         <a href="index.html">Home</a>
         <a href="projects.html">Projects</a>
         <a href="project-patchbench.html">PatchBench</a>
-        <a href="project-compliance-checker.html">compliance-checker (PatchGate engine)</a>
+        <a href="project-compliance-checker.html">PatchGate</a>
         <a href="project-pulsefit.html">PulseFit AI</a>
         <a href="resume.html" target="_blank">Resume</a>
       </div>
