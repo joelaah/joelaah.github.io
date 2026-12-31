@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PulseFit AI — Two-Stage RAG Architecture Case Study | Joel Lalruatkima</title>
-  <meta name="description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing deterministic Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
+  <meta name="description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
   <link rel="canonical" href="https://joelaah.github.io/project-pulsefit.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-pulsefit.html">
   <meta property="og:title" content="PulseFit AI — Two-Stage RAG Architecture Case Study | Joel Lalruatkima">
-  <meta property="og:description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing deterministic Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
+  <meta property="og:description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
   <meta property="og:image" content="https://joelaah.github.io/pulsefit_real_thumbnail.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PulseFit AI — Two-Stage RAG Architecture Case Study | Joel Lalruatkima">
-  <meta name="twitter:description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing deterministic Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
+  <meta name="twitter:description" content="Technical deep-dive on PulseFit AI: Two-stage grounded RAG fitness copilot pairing Python sports math with Qdrant Cloud Cosine HNSW, Cohere rerank-v3.5, and gemini-3.5-flash-lite.">
   <meta name="twitter:image" content="https://joelaah.github.io/pulsefit_real_thumbnail.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -42,7 +42,6 @@
 
         <div class="nav-actions">
           <a href="https://joelaah.github.io/fitness_app/" target="_blank" class="btn btn-outline btn-sm desktop-only">Live App ↗</a>
-          <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
           <button class="nav-cta" id="open-modal">Let's Connect</button>
           <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span class="bar"></span>
@@ -72,7 +71,6 @@
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
         <div class="mobile-drawer-footer">
-          <button class="btn btn-outline" id="mobile-terminal-btn">>_ Developer CLI</button>
           <button class="btn btn-primary" id="mobile-connect-btn">Contact Joel</button>
         </div>
       </div>
@@ -92,11 +90,11 @@
           <span class="badge badge-accent">RAG Backend</span>
           <span class="badge badge-green">Live Web App</span>
           <span class="badge badge-purple">Two-Stage RAG</span>
-          <span class="badge badge-cyan">Deterministic Pre-Prompt Math</span>
+          <span class="badge badge-cyan">Pre-Prompt Python Math</span>
         </div>
         <h1 class="project-detail-title">PulseFit AI</h1>
         <p class="project-detail-tagline">
-          RAG-Powered Fitness Intelligence Copilot pairing deterministic Python sports analytics (<code>fitness_math.py</code>) with Qdrant Cloud Cosine HNSW (Top-25), Cohere <code>rerank-v3.5</code> (Top-3), and <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>).
+          RAG-Powered Fitness Intelligence Copilot pairing Python sports analytics (<code>fitness_math.py</code>) with Qdrant Cloud Cosine HNSW (Top-25), Cohere <code>rerank-v3.5</code> (Top-3), and <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>).
         </p>
 
         <div class="project-detail-actions">
@@ -145,7 +143,7 @@
             Large Language Models are probabilistic token generators, not deterministic calculators. When asked to plan hypertrophy workouts or progressive overload progressions, naive single-stage LLMs routinely make dangerous arithmetic errors: hallucinating unrealistic volume jumps (+80kg bench presses), prescribing mutually conflicting intensity zones, or forgetting recovery intervals across training cycles.
           </p>
           <p>
-            <strong>PulseFit AI</strong> solves this with a two-stage decoupled architecture: physical ground truth (tonnage, set volumes, fatigue indexes) is calculated deterministically in Python before any LLM prompt is constructed.
+            <strong>PulseFit AI</strong> solves this with a two-stage decoupled architecture: training metrics (tonnage, set volumes, fatigue indexes) are computed in Python before any LLM prompt is constructed.
           </p>
         </div>
 
@@ -163,7 +161,7 @@
               </button>
               <button class="arch-step" data-stage="math" type="button">
                 <span class="arch-step-num">Step 2</span>
-                <span class="arch-step-title">Deterministic Math</span>
+                <span class="arch-step-title">Python Math</span>
                 <span class="arch-step-sub">Python Analytics</span>
               </button>
               <button class="arch-step" data-stage="vector" type="button">
@@ -218,7 +216,7 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
         <!-- Interactive Live RAG Simulator -->
         <div class="content-block">
           <h2>3. Live RAG Simulator (Illustrative UI Simulation)</h2>
-          <p>Illustrative client-side simulation showing how deterministic Python metrics and Top-3 reranked chunks are structured for <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>; cold-start <code>sessions_analyzed == 0</code> returns a starter plan directly):</p>
+          <p>Illustrative client-side simulation showing how Python metrics and Top-3 reranked chunks are structured for <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>; cold-start <code>sessions_analyzed == 0</code> returns a starter plan directly):</p>
 
           <div class="sim-tabs-wrap">
             <div class="sim-tabs" id="sim-tabs">
@@ -232,7 +230,7 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
             <div class="sim-col">
               <div class="sim-panel spotlight-card">
                 <div class="sim-panel-title">
-                  <span>Deterministic Stats (Python)</span>
+                  <span>Computed Stats (Python)</span>
                   <span class="tag tag-green">Verified</span>
                 </div>
                 <div id="sim-stats" class="sim-stats-content"></div>
@@ -326,30 +324,6 @@ Future&lt;void&gt; saveSession(WorkoutSession session) async {
             <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
           </div>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terminal CLI -->
-  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot-btn red" id="term-close"></span>
-          <span class="dot-btn yellow" id="term-min"></span>
-          <span class="dot-btn green" id="term-max"></span>
-        </div>
-        <div class="terminal-title">joel@systems-node:~ (zsh)</div>
-      </div>
-      <div class="terminal-body" id="term-body">
-        <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
-          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
-        </div>
-      </div>
-      <div class="terminal-input-row">
-        <span class="term-prompt">joel@prod:~$</span>
-        <input type="text" id="term-input" class="term-input" placeholder="type a command..." autocomplete="off" />
       </div>
     </div>
   </div>

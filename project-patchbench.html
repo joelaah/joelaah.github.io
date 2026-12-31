@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima</title>
+  <title>PatchBench — LLM Evaluation Harness Case Study | Joel Lalruatkima</title>
   <meta name="description" content="Technical case study on PatchBench: a deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated git worktree / Docker --network none pytest grading, and exact McNemar ablation results across 275 live attempts.">
   <link rel="canonical" href="https://joelaah.github.io/project-patchbench.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-patchbench.html">
-  <meta property="og:title" content="PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima">
-  <meta property="og:description" content="Deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
+  <meta property="og:title" content="PatchBench — LLM Evaluation Harness Case Study | Joel Lalruatkima">
+  <meta property="og:description" content="Zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
   <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PatchBench — Deterministic LLM Evaluation Harness Case Study | Joel Lalruatkima">
-  <meta name="twitter:description" content="Deterministic zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
+  <meta name="twitter:title" content="PatchBench — LLM Evaluation Harness Case Study | Joel Lalruatkima">
+  <meta name="twitter:description" content="Zero-LLM-judge Python evaluation harness with diff-aware AST anti-cheat, isolated pytest oracle grading, and 275 verified live attempts.">
   <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -41,7 +41,6 @@
 
         <div class="nav-actions">
           <a href="https://github.com/joelaah/patchbench" target="_blank" class="btn btn-outline btn-sm desktop-only">GitHub ↗</a>
-          <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
           <button class="nav-cta" id="open-modal">Let's Connect</button>
           <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span class="bar"></span>
@@ -70,7 +69,6 @@
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
         <div class="mobile-drawer-footer">
-          <button class="btn btn-outline" id="mobile-terminal-btn">>_ Developer CLI</button>
           <button class="btn btn-primary" id="mobile-connect-btn">Contact Joel</button>
         </div>
       </div>
@@ -92,7 +90,7 @@
         </div>
         <h1 class="project-detail-title">PatchBench</h1>
         <p class="project-detail-tagline">
-          Deterministic, SWE-bench-style Python LLM evaluation harness that decouples multi-provider patch generation from diff-aware Python <code>ast</code> anti-cheat inspection and isolated Git worktree / Docker <code>--network none</code> <code>pytest</code> oracle grading.
+          SWE-bench-style Python LLM evaluation harness that decouples multi-provider patch generation from diff-aware Python <code>ast</code> anti-cheat inspection and isolated Git worktree / Docker <code>--network none</code> <code>pytest</code> oracle grading.
         </p>
 
         <div class="project-detail-actions">
@@ -268,30 +266,6 @@ patchbench demo-offline</code></pre>
             <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
           </div>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terminal CLI -->
-  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot-btn red" id="term-close"></span>
-          <span class="dot-btn yellow" id="term-min"></span>
-          <span class="dot-btn green" id="term-max"></span>
-        </div>
-        <div class="terminal-title">joel@systems-node:~ (zsh)</div>
-      </div>
-      <div class="terminal-body" id="term-body">
-        <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
-          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
-        </div>
-      </div>
-      <div class="terminal-input-row">
-        <span class="term-prompt">joel@prod:~$</span>
-        <input type="text" id="term-input" class="term-input" placeholder="type a command..." autocomplete="off" />
       </div>
     </div>
   </div>

@@ -41,7 +41,6 @@
         </ul>
 
         <div class="nav-actions">
-          <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
           <button class="nav-cta" id="open-modal">Let's Connect</button>
           <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span class="bar"></span>
@@ -71,7 +70,6 @@
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
         <div class="mobile-drawer-actions">
-          <button class="btn btn-outline btn-block" id="mobile-terminal-btn">>_ Developer Terminal</button>
           <button class="btn btn-primary btn-block" id="mobile-connect-btn">Let's Connect</button>
         </div>
       </div>
@@ -86,7 +84,7 @@
         <div class="section-label">Engineering Portfolio</div>
         <h1 class="section-title">Systems &amp; Case Studies</h1>
         <p class="section-desc">
-          Case studies covering deterministic LLM evaluation harnesses, Tree-sitter static analysis, and two-stage RAG backends.
+          Case studies covering LLM evaluation harnesses, Tree-sitter static analysis, and two-stage RAG backends.
         </p>
       </header>
 
@@ -117,7 +115,7 @@
           <div class="proj-gallery-content">
             <div class="proj-gallery-header">
               <h2 class="gallery-title">PatchBench</h2>
-              <p class="gallery-tagline">Deterministic Zero-LLM-Judge Python Evaluation Harness</p>
+              <p class="gallery-tagline">Zero-LLM-Judge Python Evaluation Harness</p>
             </div>
             <p class="gallery-desc">
               Separates async multi-provider patch generation from diff-aware Python AST anti-cheat inspection and isolated Git worktree / Docker <code>--network none</code> <code>pytest</code> oracle grading across 25 tasks. Across 275 live attempts, switching from raw unified diffs to exact <code>search_replace</code> blocks moved strict <code>pass@1</code> from <strong>0/75 (0.0%) to 62/75 (82.7%)</strong> (exact McNemar <code>b=0</code>, <code>p &lt;= 0.000004</code> per model, <code>+2.0%</code> tokens). Verified: <strong>58/58 pytest passing</strong> in CI.
@@ -157,7 +155,7 @@
             <div class="proj-tags">
               <span class="proj-tag">Python 3.11+</span>
               <span class="proj-tag">Tree-sitter AST</span>
-              <span class="proj-tag">Deterministic Wall</span>
+              <span class="proj-tag">Patch Validation Wall</span>
               <span class="proj-tag">--network=none Sandbox</span>
               <span class="proj-tag">12 MCP Tools</span>
             </div>
@@ -184,7 +182,7 @@
               <p class="gallery-tagline">Two-Stage RAG Backend (<code>fitness-rag-api</code>) &amp; Flutter Client (<code>fitness_app</code>)</p>
             </div>
             <p class="gallery-desc">
-              A two-stage RAG application pairing deterministic Python sports math (<code>fitness_math.py</code>) with Qdrant Cloud Cosine HNSW (768-dim <code>gemini-embedding-2</code>, Top-25), Cohere <code>rerank-v3.5</code> (Top-3), <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>), and a Flutter client (<code>Provider</code> + <code>flutter_bloc</code>, <code>SharedPreferences</code>).
+              A two-stage RAG application pairing Python sports math (<code>fitness_math.py</code>) with Qdrant Cloud Cosine HNSW (768-dim <code>gemini-embedding-2</code>, Top-25), Cohere <code>rerank-v3.5</code> (Top-3), <code>gemini-3.5-flash-lite</code> (<code>temperature=0.2</code>), and a Flutter client (<code>Provider</code> + <code>flutter_bloc</code>, <code>SharedPreferences</code>).
             </p>
             <div class="proj-tags">
               <span class="proj-tag">Flutter (Provider + BLoC)</span>
@@ -233,30 +231,6 @@
             <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
           </div>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terminal CLI -->
-  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot-btn red" id="term-close"></span>
-          <span class="dot-btn yellow" id="term-min"></span>
-          <span class="dot-btn green" id="term-max"></span>
-        </div>
-        <div class="terminal-title">joel@systems-node:~ (zsh)</div>
-      </div>
-      <div class="terminal-body" id="term-body">
-        <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
-          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
-        </div>
-      </div>
-      <div class="terminal-input-row">
-        <span class="term-prompt">joel@prod:~$</span>
-        <input type="text" id="term-input" class="term-input" placeholder="type a command..." autocomplete="off" />
       </div>
     </div>
   </div>

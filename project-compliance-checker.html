@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima</title>
-  <meta name="description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta name="description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with path-jail wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <link rel="canonical" href="https://joelaah.github.io/project-compliance-checker.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Joel Lalruatkima Portfolio">
   <meta property="og:url" content="https://joelaah.github.io/project-compliance-checker.html">
   <meta property="og:title" content="PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima">
-  <meta property="og:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta property="og:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with path-jail wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta property="og:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PatchGate (compliance-checker) — System Architecture Case Study | Joel Lalruatkima">
-  <meta name="twitter:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with Deterministic Wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
+  <meta name="twitter:description" content="Technical deep-dive on PatchGate (compliance-checker repo): 24-rule static security scanner (Tree-sitter JS/TS AST, Python ast, regex), Corrective Policy RAG (LanceDB/Supabase RRF k=60), and bounded LangGraph remediation with path-jail wall, --network=none sandbox, HMAC HITL gate, and 12 MCP tools.">
   <meta name="twitter:image" content="https://joelaah.github.io/assets/hero_dashboard.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -42,7 +42,6 @@
 
         <div class="nav-actions">
           <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-outline btn-sm desktop-only">Live App ↗</a>
-          <button class="nav-cli-btn" id="open-terminal" title="Launch Interactive Developer CLI">>_ CLI</button>
           <button class="nav-cta" id="open-modal">Let's Connect</button>
           <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
             <span class="bar"></span>
@@ -72,7 +71,6 @@
           <li><a href="resume.html" target="_blank" class="mobile-link highlight">Resume ↗</a></li>
         </ul>
         <div class="mobile-drawer-footer">
-          <button class="btn btn-outline" id="mobile-terminal-btn">>_ Developer CLI</button>
           <button class="btn btn-primary" id="mobile-connect-btn">Contact Joel</button>
         </div>
       </div>
@@ -125,7 +123,7 @@
         </div>
         <div class="spec-card spotlight-card">
           <span class="spec-label">Safety &amp; Sandbox</span>
-          <span class="spec-val">Deterministic Wall</span>
+          <span class="spec-val">Patch Wall</span>
           <span class="spec-desc">Path-jail, blast-radius cap, <code>--network=none</code> pytest &amp; HMAC HITL</span>
         </div>
         <div class="spec-card spotlight-card">
@@ -144,7 +142,7 @@
             Static scanners flood teams with findings while unconstrained coding agents introduce regressions, silent test tampering, or credential leaks when left to edit repositories unchecked. Relying on unverified single-shot LLM diffs breaks determinism and creates unacceptable merge risk.
           </p>
           <p>
-            <strong>PatchGate</strong> (<code>compliance-checker</code> repo) pairs deterministic detection (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict <strong>Deterministic Wall</strong>, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
+            <strong>PatchGate</strong> (<code>compliance-checker</code> repo) pairs static rule scanning (24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only, and Corrective Policy RAG backed by LanceDB and Supabase <code>pgvector</code> RRF <code>k=60</code>) with a bounded LangGraph remediation engine operating inside isolated git worktrees behind a strict patch-validation wall, container/scrubbed sandbox verification, and a mandatory cryptographic HITL gate before any PR can open.
           </p>
         </div>
 
@@ -186,16 +184,16 @@
         </div>
 
         <div class="content-block">
-          <h2>3. PatchGate Bounded Remediation, Deterministic Wall &amp; 12 MCP Tools</h2>
+          <h2>3. PatchGate Bounded Remediation, Validation Wall &amp; 12 MCP Tools</h2>
           <p>
-            Every generated remediation hunk traverses hard deterministic enforcement layers before entering an isolated test sandbox or reaching Human-in-the-Loop approval:
+            Every generated remediation hunk traverses hard rule-based enforcement layers before entering an isolated test sandbox or reaching Human-in-the-Loop approval:
           </p>
           <ol class="deep-list">
             <li>
               <strong>Stage 1 Polyglot Scanner &amp; Policy RAG (<code>cortex_rag/</code>):</strong> <code>stage1_scanner.py</code> evaluates 24 rules (6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only), paired with hybrid LanceDB + Supabase <code>pgvector</code> RRF (<code>k=60</code>) policy retrieval and Cohere reranking (reformulating queries when max score &lt; 0.45).
             </li>
             <li>
-              <strong>Bounded PatchGate &amp; Deterministic Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
+              <strong>Bounded PatchGate &amp; Validation Wall (<code>patchgate/</code>):</strong> Runs inside ephemeral git worktrees with SQLite checkpoint persistence (<code>langgraph-checkpoint-sqlite</code>), cycle breakers (<code>attempts &lt;= 4</code>, <code>steps &lt; 18</code>, <code>budget &gt;= 2.5k</code>, SHA-256 duplicate patch detection), canonical path-jail, test-tampering blocks, blast-radius caps (<code>&lt;= 3</code> files, <code>&lt;= 120</code> LOC), <code>ast.parse()</code>, secret denylist, and SAST re-scan.
             </li>
             <li>
               <strong><code>--network=none</code> Sandbox, 4-Tier Cascade &amp; HMAC HITL Gate:</strong> Executes <code>pytest</code> inside an unprivileged container (<code>--network=none</code>, <code>--cap-drop=ALL</code>) or scrubbed subprocess checking 0 pass-to-pass regressions, halts at <code>interrupt()</code> (<code>status="awaiting_hitl"</code>), and requires a server-minted HMAC-SHA256 <code>approval_token</code> across <strong>12 total MCP tools</strong> (6 compliance + 6 Pydantic-typed PatchGate tools).
@@ -205,8 +203,8 @@
 
         <!-- Interactive Live SAST & Secret Sandbox -->
         <div class="content-block" id="interactive-sast-demo">
-          <h2>3.1 Interactive Compliance UI Simulator (Illustrative Demo)</h2>
-          <p>Illustrative browser UI simulation demonstrating sample vulnerability presets (the backend scanner evaluates 24 rules: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only):</p>
+          <h2>3.1 Static Rule Examples</h2>
+          <p>Static code snippets illustrating sample rules from the scanner (24 rules total: 6 AST-backed across Python <code>ast</code> &amp; Tree-sitter JS/TS, plus 18 regex-only):</p>
 
           <div class="inline-sandbox-widget spotlight-card">
             <div class="inline-sandbox-header">
@@ -232,12 +230,12 @@
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" id="sast-status-badge">VULNERABILITY DETECTED</span>
-                    <span style="font-size: 0.78rem; font-family: var(--mono); color: var(--green-bright);" id="sast-latency">Illustrative UI Sim</span>
+                    <span style="font-size: 0.78rem; font-family: var(--mono); color: var(--green-bright);" id="sast-latency">Static example</span>
                   </div>
                   <div id="sast-details" style="font-size: 0.84rem; line-height: 1.5; color: var(--text-2);"></div>
                 </div>
                 <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                  <span style="font-size: 0.78rem; color: var(--text-3);">Illustrative UI simulation</span>
+                  <span style="font-size: 0.78rem; color: var(--text-3);">Static rule preview (not a live scan)</span>
                   <a href="https://joelaah.github.io/compliance-checker/" target="_blank" class="btn btn-sm btn-primary">Launch compliance-checker ↗</a>
                 </div>
               </div>
@@ -322,30 +320,6 @@
             <div class="modal-link-sub">View Resume (HTML &amp; Print)</div>
           </div>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Terminal CLI -->
-  <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot-btn red" id="term-close"></span>
-          <span class="dot-btn yellow" id="term-min"></span>
-          <span class="dot-btn green" id="term-max"></span>
-        </div>
-        <div class="terminal-title">joel@systems-node:~ (zsh)</div>
-      </div>
-      <div class="terminal-body" id="term-body">
-        <div class="term-line welcome">
-          <span class="term-cyan">Joel Lalruatkima — Portfolio Terminal</span><br>
-          <span class="term-dim">Commands: help · patchbench · patchgate · pulsefit-api · projects</span>
-        </div>
-      </div>
-      <div class="terminal-input-row">
-        <span class="term-prompt">joel@prod:~$</span>
-        <input type="text" id="term-input" class="term-input" placeholder="type a command..." autocomplete="off" />
       </div>
     </div>
   </div>
