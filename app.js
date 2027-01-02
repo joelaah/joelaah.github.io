@@ -112,14 +112,14 @@ function initNav() {
 const stages = {
   client: {
     title: "Flutter Client & Local-First Ingestion",
-    desc: "Built with Flutter (Web & Mobile) using CanvasKit hardware acceleration. Workout logging saves instantly to HTML5 localStorage, guaranteeing sub-millisecond perceived latency even with flaky gym Wi-Fi.",
+    desc: "Built with Flutter (Web & Mobile) using CanvasKit hardware acceleration. Workout logging saves locally via SharedPreferences (browser localStorage on web) without blocking on network sync.",
     list: [
       "Optimistic UI updates with offline-first persistence",
       "Compiles via shared_preferences_web to browser localStorage",
       "Async background sync to Supabase PostgreSQL via anonymous JWTs",
       "Structured telemetry: reps, weight (kg), RPE, rest times"
     ],
-    code: `// lib/features/workout/services/workout_storage.dart
+    code: `// lib/features/workout/repositories/workout_history_repository.dart
 Future<void> saveCompletedSession(WorkoutSession session) async {
   // 1. Instant local persistence (0ms UI latency)
   await _localPrefs.setString(
@@ -163,11 +163,11 @@ def calculate_deterministic_statistics(sessions):
     desc: "Queries are embedded using Google Gemini-Embedding-2 (768-dim) with explicit task_type='RETRIEVAL_QUERY'. A cosine similarity ANN search fetches 25 candidates from Qdrant Cloud in under 15ms.",
     list: [
       "Asymmetric projection: RETRIEVAL_QUERY vs RETRIEVAL_DOCUMENT",
-      "HNSW graph search in sub-15ms across sports science KB",
+      "HNSW cosine search across Qdrant Cloud collection (latency not benchmarked in CI)",
       "Payload-based keyword indexing on mechanics & intensity",
       "High recall stage — casts a wide net before precision filtering"
     ],
-    code: `# rag_service.py - Asymmetric Vector Search
+    code: `# retrieve.py - Asymmetric Vector Search
 query_vector = genai.embed_content(
     model="models/gemini-embedding-2",
     content=f"Overload for {stats['neglected_groups']}",
@@ -175,7 +175,7 @@ query_vector = genai.embed_content(
 )["embedding"]
 
 candidates = await qdrant_client.search(
-    collection_name="biomechanics_kb",
+    collection_name="documents",
     query_vector=query_vector,
     limit=25,
     with_payload=True
@@ -186,11 +186,11 @@ candidates = await qdrant_client.search(
     desc: "Bi-encoders compress entire paragraphs into single vectors, losing token-level nuance. We pass 25 Qdrant candidates to Cohere rerank-v3.5 for full cross-attention, keeping only the Top-3 most precise chunks.",
     list: [
       "Joint cross-attention eliminates semantic drift",
-      "Filters 25 → top 3 (threshold > 0.65)",
-      "Cuts prompt token size by 85%, lowering TTFT & cost",
-      "Boosts MRR and Context Relevance to 99.8%"
+      "Reranks top 25 candidates down to top 3 chunks",
+      "Bounds prompt evidence to 3 chunks (falls back to top 3 Qdrant hits if Cohere fails)",
+      "Precision reranking stage (MRR/relevance metrics not benchmarked in CI)"
     ],
-    code: `# rag_service.py - Cross-Attention Reranking
+    code: `# retrieve.py - Cross-Attention Reranking
 rerank_response = cohere_client.rerank(
     model="rerank-v3.5",
     query=user_context_query,
@@ -202,7 +202,6 @@ rerank_response = cohere_client.rerank(
 top_chunks = [
     res.document.text
     for res in rerank_response.results
-    if res.relevance_score >= 0.65
 ]`
   },
   gemini: {
